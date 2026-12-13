@@ -1,0 +1,757 @@
+{
+  "schema": 1,
+  "target": "1.21.1",
+  "status": "proposed calibration only; original runtime semantics take precedence",
+  "tier_order": [
+    "bush",
+    "young",
+    "small",
+    "medium",
+    "large",
+    "old_growth",
+    "deadfall",
+    "rare"
+  ],
+  "units": "spacing=blocks; slope=rise/run over 5x5 terrain sample; cover=fraction of suitable land; weights=relative candidate weights after source size filter, NOT new spawn rates",
+  "ownership": "one owner per original feature branch; preserve original attempt counts, species probabilities, native placement and decorators until explicit ecological approval",
+  "ecologies": {
+    "temperate": {
+      "canopy_cover_target": [
+        0.35,
+        0.75
+      ],
+      "min_trunk_spacing_blocks": 5,
+      "max_slope_rise_run": 0.6,
+      "tier_weights": [
+        5,
+        12,
+        24,
+        36,
+        17,
+        4,
+        1,
+        1
+      ],
+      "substrate": "native dry soil",
+      "styles": [
+        "natural",
+        "weathered",
+        "clean"
+      ],
+      "objects": [
+        "grass",
+        "fern",
+        "flowers",
+        "deadwood",
+        "fungi",
+        "moss"
+      ],
+      "notes": "Mixed-age stands and irregular openings; native species only."
+    },
+    "boreal": {
+      "canopy_cover_target": [
+        0.3,
+        0.7
+      ],
+      "min_trunk_spacing_blocks": 5,
+      "max_slope_rise_run": 0.65,
+      "tier_weights": [
+        5,
+        15,
+        26,
+        32,
+        15,
+        5,
+        1,
+        1
+      ],
+      "substrate": "native cool dry soil",
+      "styles": [
+        "natural",
+        "frost",
+        "clean"
+      ],
+      "objects": [
+        "fern",
+        "deadwood",
+        "fungi",
+        "snow"
+      ],
+      "notes": "Cool conifer stands; exposed snow; no default vines."
+    },
+    "tropical": {
+      "canopy_cover_target": [
+        0.65,
+        0.9
+      ],
+      "min_trunk_spacing_blocks": 6,
+      "max_slope_rise_run": 0.65,
+      "tier_weights": [
+        4,
+        8,
+        16,
+        28,
+        26,
+        15,
+        2,
+        1
+      ],
+      "substrate": "native warm moist soil",
+      "styles": [
+        "natural",
+        "lush"
+      ],
+      "objects": [
+        "fern",
+        "vine",
+        "moss",
+        "deadwood",
+        "fungi",
+        "native_epiphyte"
+      ],
+      "notes": "Layered canopy, buttresses, gaps; preserve native cocoa and epiphytes."
+    },
+    "savanna": {
+      "canopy_cover_target": [
+        0.05,
+        0.25
+      ],
+      "min_trunk_spacing_blocks": 9,
+      "max_slope_rise_run": 0.45,
+      "tier_weights": [
+        12,
+        17,
+        25,
+        32,
+        11,
+        2,
+        0,
+        1
+      ],
+      "substrate": "native dry soil",
+      "styles": [
+        "natural",
+        "clean"
+      ],
+      "objects": [
+        "grass",
+        "native_dry_shrub",
+        "deadwood"
+      ],
+      "notes": "Open grassland, scattered flat crowns, no damp accents."
+    },
+    "wetland": {
+      "canopy_cover_target": [
+        0.25,
+        0.65
+      ],
+      "min_trunk_spacing_blocks": 6,
+      "max_slope_rise_run": 0.25,
+      "tier_weights": [
+        5,
+        12,
+        20,
+        35,
+        20,
+        6,
+        1,
+        1
+      ],
+      "substrate": "native water, substrate and root adapter required",
+      "styles": [
+        "natural",
+        "lush"
+      ],
+      "objects": [
+        "vine",
+        "moss",
+        "fern",
+        "native_riparian",
+        "native_aquatic",
+        "deadwood"
+      ],
+      "notes": "Retain flood level, waterlogging, native roots and propagules."
+    },
+    "flowering": {
+      "canopy_cover_target": [
+        0.15,
+        0.55
+      ],
+      "min_trunk_spacing_blocks": 6,
+      "max_slope_rise_run": 0.5,
+      "tier_weights": [
+        7,
+        15,
+        23,
+        32,
+        18,
+        3,
+        1,
+        1
+      ],
+      "substrate": "native soil",
+      "styles": [
+        "natural",
+        "clean"
+      ],
+      "objects": [
+        "grass",
+        "flowers",
+        "native_petals",
+        "native_bees"
+      ],
+      "notes": "Preserve blossoms, bee probabilities and fruit providers."
+    },
+    "coastal": {
+      "canopy_cover_target": [
+        0.03,
+        0.25
+      ],
+      "min_trunk_spacing_blocks": 8,
+      "max_slope_rise_run": 0.3,
+      "tier_weights": [
+        8,
+        12,
+        25,
+        40,
+        12,
+        2,
+        0,
+        1
+      ],
+      "substrate": "native coastal sand or soil",
+      "styles": [
+        "natural",
+        "clean"
+      ],
+      "objects": [
+        "native_coastal",
+        "grass",
+        "deadwood"
+      ],
+      "notes": "Lean/fronds; no generic water planting or damp moss."
+    },
+    "dry": {
+      "canopy_cover_target": [
+        0.01,
+        0.12
+      ],
+      "min_trunk_spacing_blocks": 10,
+      "max_slope_rise_run": 0.45,
+      "tier_weights": [
+        15,
+        20,
+        28,
+        25,
+        9,
+        2,
+        0,
+        1
+      ],
+      "substrate": "native arid soil",
+      "styles": [
+        "natural",
+        "clean"
+      ],
+      "objects": [
+        "native_dry_shrub",
+        "native_cactus"
+      ],
+      "notes": "Sparse; no new trees in naturally treeless biomes."
+    },
+    "alpine": {
+      "canopy_cover_target": [
+        0.01,
+        0.2
+      ],
+      "min_trunk_spacing_blocks": 7,
+      "max_slope_rise_run": 0.35,
+      "tier_weights": [
+        25,
+        26,
+        25,
+        18,
+        5,
+        0,
+        0,
+        1
+      ],
+      "substrate": "native cold exposed soil",
+      "styles": [
+        "natural",
+        "frost",
+        "clean"
+      ],
+      "objects": [
+        "grass",
+        "native_alpine",
+        "snow"
+      ],
+      "notes": "Respect native treeline; no old growth above treeline."
+    },
+    "open": {
+      "canopy_cover_target": [
+        0.02,
+        0.2
+      ],
+      "min_trunk_spacing_blocks": 9,
+      "max_slope_rise_run": 0.5,
+      "tier_weights": [
+        12,
+        18,
+        26,
+        30,
+        10,
+        2,
+        1,
+        1
+      ],
+      "substrate": "native soil",
+      "styles": [
+        "natural",
+        "clean"
+      ],
+      "objects": [
+        "grass",
+        "flowers",
+        "native_shrub"
+      ],
+      "notes": "Sparse plains/meadow groups; no new tree-bearing biomes."
+    },
+    "dead": {
+      "canopy_cover_target": [
+        0,
+        0.1
+      ],
+      "min_trunk_spacing_blocks": 7,
+      "max_slope_rise_run": 0.5,
+      "tier_weights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        100,
+        0
+      ],
+      "substrate": "native disturbance sites",
+      "styles": [
+        "weathered",
+        "clean"
+      ],
+      "objects": [
+        "deadwood",
+        "fungi"
+      ],
+      "notes": "Separate deadfall/snag pool, not live-tree replacements."
+    },
+    "special": {
+      "canopy_cover_target": null,
+      "min_trunk_spacing_blocks": null,
+      "max_slope_rise_run": null,
+      "tier_weights": null,
+      "substrate": "native adapter only",
+      "styles": [
+        "clean"
+      ],
+      "objects": [],
+      "notes": "Retain original until native feature behavior is classified."
+    }
+  },
+  "objects": {
+    "grass": {
+      "ids": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass"
+      ],
+      "rule": "Native configured feature, original slider/count; open canopy gaps, valid soil, both halves for tall grass."
+    },
+    "fern": {
+      "ids": [
+        "minecraft:fern",
+        "minecraft:large_fern"
+      ],
+      "rule": "Native humid/partially shaded soil, both halves where needed; preserve native attempts."
+    },
+    "flowers": {
+      "ids": [],
+      "rule": "Use original native flower selector, species weights and substrate; redistribute to edges only in approved ecological phase."
+    },
+    "deadwood": {
+      "ids": [],
+      "rule": "Dedicated same-species snag/fallen template on suitable terrain, separate disturbance budget; no deadfall in live pool."
+    },
+    "fungi": {
+      "ids": [
+        "minecraft:brown_mushroom",
+        "minecraft:red_mushroom"
+      ],
+      "rule": "Native light/survival, damp shaded deadwood vicinity; preserve giant fungi as distinct native features."
+    },
+    "moss": {
+      "ids": [
+        "minecraft:moss_carpet"
+      ],
+      "rule": "Supported top surface, wet/shaded ecology, bounded accents; no dry defaults."
+    },
+    "snow": {
+      "ids": [
+        "minecraft:snow"
+      ],
+      "rule": "Valid exposed support, layers and temperature; coordinate with existing RTF DECORATE_SNOW, no duplicate processing."
+    },
+    "vine": {
+      "ids": [
+        "minecraft:vine"
+      ],
+      "rule": "Solid side support or valid same-face chain; preserve native decorator once; no dry/cold defaults."
+    },
+    "native_epiphyte": {
+      "ids": [],
+      "rule": "Preserve native decorator/provider, including cocoa/fruit where applicable."
+    },
+    "native_dry_shrub": {
+      "ids": [],
+      "rule": "Native arid shrub feature and substrate; no invented IDs."
+    },
+    "native_cactus": {
+      "ids": [],
+      "rule": "Native feature, sand/side clearance."
+    },
+    "native_riparian": {
+      "ids": [],
+      "rule": "Native riverbank substrate/water constraints."
+    },
+    "native_aquatic": {
+      "ids": [],
+      "rule": "Native submerged/surface feature, fluid constraints."
+    },
+    "native_petals": {
+      "ids": [],
+      "rule": "Native petal/blossom patch and support."
+    },
+    "native_bees": {
+      "ids": [],
+      "rule": "Original bee nest decorator/probability, correct orientation and occupancy; separate from builder block budget."
+    },
+    "native_coastal": {
+      "ids": [],
+      "rule": "Native coastal plants and substrates."
+    },
+    "native_alpine": {
+      "ids": [],
+      "rule": "Native alpine placement and treeline."
+    },
+    "native_shrub": {
+      "ids": [],
+      "rule": "Native shrub, not arbitrary tree bush."
+    },
+    "leaf_litter": {
+      "ids": [],
+      "rule": "Only if native registered block exists for exact version; no vanilla 1.21.1 litter ID."
+    }
+  },
+  "species_design": {
+    "oak": {
+      "recommended_shape": "round",
+      "ecology": "temperate",
+      "notes": "Broad irregular crown; retain original forest/plains/river/swamp feature and bees; azalea needs underground roots."
+    },
+    "spruce": {
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Preserve native small/giant and RTF spruce/pine/redwood distinctions; 2x2 sapling behavior."
+    },
+    "birch": {
+      "recommended_shape": "slender",
+      "ecology": "temperate",
+      "notes": "Slender light trunk; tall birch size class separate."
+    },
+    "jungle": {
+      "recommended_shape": "tropical",
+      "ecology": "tropical",
+      "notes": "Layered canopy, buttresses; preserve cocoa, vines, jungle bush and 2x2 giant behavior."
+    },
+    "acacia": {
+      "recommended_shape": "savanna",
+      "ecology": "savanna",
+      "notes": "Asymmetric umbrella, dry groves; no wet accents."
+    },
+    "dark_oak": {
+      "recommended_shape": "wide",
+      "ecology": "temperate",
+      "notes": "Heavy split scaffold, shaded understory, preserve 2x2 and giant fungus branches."
+    },
+    "mangrove": {
+      "recommended_shape": "mangrove",
+      "ecology": "wetland",
+      "notes": "Native root/water/propagule adapter required."
+    },
+    "cherry": {
+      "recommended_shape": "blossom",
+      "ecology": "flowering",
+      "notes": "Blossom palette, petal placement and native bees."
+    },
+    "dead": {
+      "recommended_shape": "dead",
+      "ecology": "dead",
+      "notes": "Snags and grounded deadfall; not ordinary living trees."
+    },
+    "empyreal": {
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Fantasy/native feature semantics; retain original until reviewed."
+    },
+    "hellbark": {
+      "recommended_shape": "dead",
+      "ecology": "special",
+      "notes": "Dimension and native heat/substrate restrictions; do not treat as ordinary overworld deadwood."
+    },
+    "magic": {
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Native magical foliage and feature semantics; no guessed biome."
+    },
+    "fir": {
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Tiered narrow crown, preserve native frost foliage."
+    },
+    "jacaranda": {
+      "recommended_shape": "blossom",
+      "ecology": "flowering",
+      "notes": "Wide flowering crown; exact color/flowering provider."
+    },
+    "mahogany": {
+      "recommended_shape": "tropical",
+      "ecology": "tropical",
+      "notes": "Broad tall crown, native climate and root constraints."
+    },
+    "maple": {
+      "recommended_shape": "round",
+      "ecology": "temperate",
+      "notes": "Irregular broad crown; native seasonal leaf provider weights."
+    },
+    "palm": {
+      "recommended_shape": "palm",
+      "ecology": "coastal",
+      "notes": "Curved trunk and distinct fronds; native sand, fruit and water constraints."
+    },
+    "pine": {
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Open uneven whorls; preserve source size and climatic range."
+    },
+    "redwood": {
+      "recommended_shape": "redwood",
+      "ecology": "boreal",
+      "notes": "Old-growth large conifers; no unrestricted giant replacements."
+    },
+    "umbran": {
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Heavy dark canopy; native fantasy biome constraints."
+    },
+    "willow": {
+      "recommended_shape": "willow",
+      "ecology": "wetland",
+      "notes": "Drooping foliage curtains; native riparian substrate; verify dry/wet placement."
+    },
+    "aspen": {
+      "recommended_shape": "slender",
+      "ecology": "temperate",
+      "notes": "Slender clustered stands; seasonal foliage preserved."
+    },
+    "baobab": {
+      "recommended_shape": "baobab",
+      "ecology": "dry",
+      "notes": "Bottle trunk, broad sparse crown; retain flowering/ripe provider and native substrate."
+    },
+    "blue_enchanted": {
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Native enchanted palette and exact dimension/biome."
+    },
+    "green_enchanted": {
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Native enchanted palette and exact dimension/biome."
+    },
+    "cika": {
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Native conifer geometry and climate review."
+    },
+    "cypress": {
+      "recommended_shape": "conifer",
+      "ecology": "special",
+      "notes": "Verify native climate and wetland/upland behavior; narrow crown candidate."
+    },
+    "ebony": {
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Heavy canopy candidate; native climate and original feature decide."
+    },
+    "holly": {
+      "recommended_shape": "round",
+      "ecology": "temperate",
+      "notes": "Preserve berry-bearing foliage and source provider."
+    },
+    "ironwood": {
+      "recommended_shape": "wide",
+      "ecology": "temperate",
+      "notes": "Heavy branching; retain flowering variants."
+    },
+    "palo_verde": {
+      "recommended_shape": "savanna",
+      "ecology": "dry",
+      "notes": "Sparse desert-adapted branching; native blossoms, no wet accents."
+    },
+    "rainbow_eucalyptus": {
+      "recommended_shape": "tropical",
+      "ecology": "tropical",
+      "notes": "Tall asymmetric trunk, preserve exact bark palette."
+    },
+    "sakura": {
+      "recommended_shape": "blossom",
+      "ecology": "flowering",
+      "notes": "Preserve white/yellow/native flower palette."
+    },
+    "skyris": {
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Preserve flowering/fruit-bearing provider and original fantasy biome."
+    },
+    "spirit": {
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Dedicated native roots and foliage/flower behavior."
+    },
+    "white_mangrove": {
+      "recommended_shape": "mangrove",
+      "ecology": "wetland",
+      "notes": "Dedicated native root and fluid adapter."
+    },
+    "witch_hazel": {
+      "recommended_shape": "blossom",
+      "ecology": "flowering",
+      "notes": "Shrub-like branching and blooming provider; respect native size."
+    },
+    "zelkova": {
+      "recommended_shape": "round",
+      "ecology": "temperate",
+      "notes": "Vase-like scaffold and native autumn leaves."
+    },
+    "alpha": {
+      "recommended_shape": "round",
+      "ecology": "special",
+      "notes": "Preserve native alpha feature/material and biome semantics."
+    },
+    "ashen": {
+      "recommended_shape": "dead",
+      "ecology": "special",
+      "notes": "Native ash/heat/substrate feature; do not infer living vs dead from name."
+    },
+    "bamboo": {
+      "recommended_shape": "slender",
+      "ecology": "special",
+      "notes": "Dedicated bamboo generation/segmented stem behavior; generic tree unsuitable."
+    },
+    "blackwood": {
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Large dark scaffold candidate; validate native biome and canopy."
+    },
+    "brimwood": {
+      "recommended_shape": "dead",
+      "ecology": "special",
+      "notes": "Dedicated native dimension/heat/ground semantics."
+    },
+    "cobalt": {
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Native cobalt root and dimension adapter required."
+    },
+    "eucalyptus": {
+      "recommended_shape": "tropical",
+      "ecology": "special",
+      "notes": "Tall branching; actual native climate/placement decides, not name."
+    },
+    "joshua": {
+      "recommended_shape": "savanna",
+      "ecology": "dry",
+      "notes": "Forked desert form; native drought substrate, avoid vine/moss."
+    },
+    "kapok": {
+      "recommended_shape": "tropical",
+      "ecology": "tropical",
+      "notes": "Tall layered crown and buttress roots."
+    },
+    "larch": {
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Narrow deciduous conifer; preserve golden/native leaves."
+    },
+    "magnolia": {
+      "recommended_shape": "blossom",
+      "ecology": "flowering",
+      "notes": "Broad flowering crown, preserve leaf color provider."
+    },
+    "mauve": {
+      "recommended_shape": "blossom",
+      "ecology": "special",
+      "notes": "Native colored foliage and exact feature semantics."
+    },
+    "silver_birch": {
+      "recommended_shape": "slender",
+      "ecology": "temperate",
+      "notes": "Slender pale bark; preserve native silver foliage."
+    },
+    "small_oak": {
+      "recommended_shape": "round",
+      "ecology": "temperate",
+      "notes": "Keep native small size cap; never select giant geometry."
+    },
+    "socotra": {
+      "recommended_shape": "savanna",
+      "ecology": "dry",
+      "notes": "Umbrella candidate, native drought constraints and species shape review."
+    },
+    "cedar": {
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Layered conifer, native climate; cedar-specific silhouette refinement."
+    },
+    "coconut": {
+      "recommended_shape": "palm",
+      "ecology": "coastal",
+      "notes": "Fronds, native coastal soil and fruit semantics."
+    },
+    "ghaf": {
+      "recommended_shape": "savanna",
+      "ecology": "dry",
+      "notes": "Sparse dry crown, retain native drought substrate."
+    },
+    "olive": {
+      "recommended_shape": "savanna",
+      "ecology": "dry",
+      "notes": "Low gnarled crown, native Mediterranean/dry placement."
+    },
+    "saxaul": {
+      "recommended_shape": "savanna",
+      "ecology": "dry",
+      "notes": "Dwarf desert form; preserve sparse source generation."
+    },
+    "sugi": {
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Tall conical form; native climate overrides generic cold defaults."
+    },
+    "wisteria": {
+      "recommended_shape": "willow",
+      "ecology": "flowering",
+      "notes": "Drooping flowering clusters, preserve partial/full flower providers; not automatically wetland."
+    }
+  }
+}

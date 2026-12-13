@@ -1,0 +1,1149 @@
+{
+  "schema": 1,
+  "logs": [
+    {
+      "id": "minecraft:oak_log",
+      "owner": "minecraft",
+      "preview_shape": "round",
+      "recommended_shape": "round",
+      "ecology": "temperate",
+      "notes": "Broad irregular crown; retain original forest/plains/river/swamp feature and bees; azalea needs underground roots.",
+      "source_commit": null,
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "minecraft:spruce_log",
+      "owner": "minecraft",
+      "preview_shape": "conifer",
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Preserve native small/giant and RTF spruce/pine/redwood distinctions; 2x2 sapling behavior.",
+      "source_commit": null,
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "minecraft:birch_log",
+      "owner": "minecraft",
+      "preview_shape": "slender",
+      "recommended_shape": "slender",
+      "ecology": "temperate",
+      "notes": "Slender light trunk; tall birch size class separate.",
+      "source_commit": null,
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "minecraft:jungle_log",
+      "owner": "minecraft",
+      "preview_shape": "tropical",
+      "recommended_shape": "tropical",
+      "ecology": "tropical",
+      "notes": "Layered canopy, buttresses; preserve cocoa, vines, jungle bush and 2x2 giant behavior.",
+      "source_commit": null,
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "minecraft:acacia_log",
+      "owner": "minecraft",
+      "preview_shape": "savanna",
+      "recommended_shape": "savanna",
+      "ecology": "savanna",
+      "notes": "Asymmetric umbrella, dry groves; no wet accents.",
+      "source_commit": null,
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "minecraft:dark_oak_log",
+      "owner": "minecraft",
+      "preview_shape": "wide",
+      "recommended_shape": "wide",
+      "ecology": "temperate",
+      "notes": "Heavy split scaffold, shaded understory, preserve 2x2 and giant fungus branches.",
+      "source_commit": null,
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "minecraft:mangrove_log",
+      "owner": "minecraft",
+      "preview_shape": "mangrove",
+      "recommended_shape": "mangrove",
+      "ecology": "wetland",
+      "notes": "Native root/water/propagule adapter required.",
+      "source_commit": null,
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "minecraft:cherry_log",
+      "owner": "minecraft",
+      "preview_shape": "blossom",
+      "recommended_shape": "blossom",
+      "ecology": "flowering",
+      "notes": "Blossom palette, petal placement and native bees.",
+      "source_commit": null,
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomesoplenty:dead_log",
+      "owner": "biomesoplenty",
+      "preview_shape": "dead",
+      "recommended_shape": "dead",
+      "ecology": "dead",
+      "notes": "Snags and grounded deadfall; not ordinary living trees.",
+      "source_commit": "32ec5f0a17c2101802fc0458f3c6ea85052f70fb",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomesoplenty:empyreal_log",
+      "owner": "biomesoplenty",
+      "preview_shape": "round",
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Fantasy/native feature semantics; retain original until reviewed.",
+      "source_commit": "32ec5f0a17c2101802fc0458f3c6ea85052f70fb",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomesoplenty:fir_log",
+      "owner": "biomesoplenty",
+      "preview_shape": "conifer",
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Tiered narrow crown, preserve native frost foliage.",
+      "source_commit": "32ec5f0a17c2101802fc0458f3c6ea85052f70fb",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomesoplenty:hellbark_log",
+      "owner": "biomesoplenty",
+      "preview_shape": "dead",
+      "recommended_shape": "dead",
+      "ecology": "special",
+      "notes": "Dimension and native heat/substrate restrictions; do not treat as ordinary overworld deadwood.",
+      "source_commit": "32ec5f0a17c2101802fc0458f3c6ea85052f70fb",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomesoplenty:jacaranda_log",
+      "owner": "biomesoplenty",
+      "preview_shape": "blossom",
+      "recommended_shape": "blossom",
+      "ecology": "flowering",
+      "notes": "Wide flowering crown; exact color/flowering provider.",
+      "source_commit": "32ec5f0a17c2101802fc0458f3c6ea85052f70fb",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomesoplenty:magic_log",
+      "owner": "biomesoplenty",
+      "preview_shape": "round",
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Native magical foliage and feature semantics; no guessed biome.",
+      "source_commit": "32ec5f0a17c2101802fc0458f3c6ea85052f70fb",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomesoplenty:mahogany_log",
+      "owner": "biomesoplenty",
+      "preview_shape": "tropical",
+      "recommended_shape": "tropical",
+      "ecology": "tropical",
+      "notes": "Broad tall crown, native climate and root constraints.",
+      "source_commit": "32ec5f0a17c2101802fc0458f3c6ea85052f70fb",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomesoplenty:maple_log",
+      "owner": "biomesoplenty",
+      "preview_shape": "round",
+      "recommended_shape": "round",
+      "ecology": "temperate",
+      "notes": "Irregular broad crown; native seasonal leaf provider weights.",
+      "source_commit": "32ec5f0a17c2101802fc0458f3c6ea85052f70fb",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomesoplenty:palm_log",
+      "owner": "biomesoplenty",
+      "preview_shape": "palm",
+      "recommended_shape": "palm",
+      "ecology": "coastal",
+      "notes": "Curved trunk and distinct fronds; native sand, fruit and water constraints.",
+      "source_commit": "32ec5f0a17c2101802fc0458f3c6ea85052f70fb",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomesoplenty:pine_log",
+      "owner": "biomesoplenty",
+      "preview_shape": "conifer",
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Open uneven whorls; preserve source size and climatic range.",
+      "source_commit": "32ec5f0a17c2101802fc0458f3c6ea85052f70fb",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomesoplenty:redwood_log",
+      "owner": "biomesoplenty",
+      "preview_shape": "redwood",
+      "recommended_shape": "redwood",
+      "ecology": "boreal",
+      "notes": "Old-growth large conifers; no unrestricted giant replacements.",
+      "source_commit": "32ec5f0a17c2101802fc0458f3c6ea85052f70fb",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomesoplenty:umbran_log",
+      "owner": "biomesoplenty",
+      "preview_shape": "wide",
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Heavy dark canopy; native fantasy biome constraints.",
+      "source_commit": "32ec5f0a17c2101802fc0458f3c6ea85052f70fb",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomesoplenty:willow_log",
+      "owner": "biomesoplenty",
+      "preview_shape": "willow",
+      "recommended_shape": "willow",
+      "ecology": "wetland",
+      "notes": "Drooping foliage curtains; native riparian substrate; verify dry/wet placement.",
+      "source_commit": "32ec5f0a17c2101802fc0458f3c6ea85052f70fb",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:aspen_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "slender",
+      "recommended_shape": "slender",
+      "ecology": "temperate",
+      "notes": "Slender clustered stands; seasonal foliage preserved.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:baobab_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "baobab",
+      "recommended_shape": "baobab",
+      "ecology": "dry",
+      "notes": "Bottle trunk, broad sparse crown; retain flowering/ripe provider and native substrate.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:blue_enchanted_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "round",
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Native enchanted palette and exact dimension/biome.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:cika_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "round",
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Native conifer geometry and climate review.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:cypress_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "conifer",
+      "recommended_shape": "conifer",
+      "ecology": "special",
+      "notes": "Verify native climate and wetland/upland behavior; narrow crown candidate.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:ebony_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "round",
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Heavy canopy candidate; native climate and original feature decide.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:fir_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "conifer",
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Tiered narrow crown, preserve native frost foliage.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:green_enchanted_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "round",
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Native enchanted palette and exact dimension/biome.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:holly_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "round",
+      "recommended_shape": "round",
+      "ecology": "temperate",
+      "notes": "Preserve berry-bearing foliage and source provider.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:ironwood_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "round",
+      "recommended_shape": "wide",
+      "ecology": "temperate",
+      "notes": "Heavy branching; retain flowering variants.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:jacaranda_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "blossom",
+      "recommended_shape": "blossom",
+      "ecology": "flowering",
+      "notes": "Wide flowering crown; exact color/flowering provider.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:mahogany_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "tropical",
+      "recommended_shape": "tropical",
+      "ecology": "tropical",
+      "notes": "Broad tall crown, native climate and root constraints.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:maple_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "round",
+      "recommended_shape": "round",
+      "ecology": "temperate",
+      "notes": "Irregular broad crown; native seasonal leaf provider weights.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:palm_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "palm",
+      "recommended_shape": "palm",
+      "ecology": "coastal",
+      "notes": "Curved trunk and distinct fronds; native sand, fruit and water constraints.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:palo_verde_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "savanna",
+      "recommended_shape": "savanna",
+      "ecology": "dry",
+      "notes": "Sparse desert-adapted branching; native blossoms, no wet accents.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:pine_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "conifer",
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Open uneven whorls; preserve source size and climatic range.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:rainbow_eucalyptus_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "tropical",
+      "recommended_shape": "tropical",
+      "ecology": "tropical",
+      "notes": "Tall asymmetric trunk, preserve exact bark palette.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:redwood_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "redwood",
+      "recommended_shape": "redwood",
+      "ecology": "boreal",
+      "notes": "Old-growth large conifers; no unrestricted giant replacements.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:sakura_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "round",
+      "recommended_shape": "blossom",
+      "ecology": "flowering",
+      "notes": "Preserve white/yellow/native flower palette.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:skyris_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "round",
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Preserve flowering/fruit-bearing provider and original fantasy biome.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:spirit_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "round",
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Dedicated native roots and foliage/flower behavior.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:white_mangrove_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "round",
+      "recommended_shape": "mangrove",
+      "ecology": "wetland",
+      "notes": "Dedicated native root and fluid adapter.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:willow_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "willow",
+      "recommended_shape": "willow",
+      "ecology": "wetland",
+      "notes": "Drooping foliage curtains; native riparian substrate; verify dry/wet placement.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:witch_hazel_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "round",
+      "recommended_shape": "blossom",
+      "ecology": "flowering",
+      "notes": "Shrub-like branching and blooming provider; respect native size.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "biomeswevegone:zelkova_log",
+      "owner": "biomeswevegone",
+      "preview_shape": "round",
+      "recommended_shape": "round",
+      "ecology": "temperate",
+      "notes": "Vase-like scaffold and native autumn leaves.",
+      "source_commit": "c630f285878efbeab4a3f046911711514c95f8be",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:alpha_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "round",
+      "recommended_shape": "round",
+      "ecology": "special",
+      "notes": "Preserve native alpha feature/material and biome semantics.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:ashen_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "round",
+      "recommended_shape": "dead",
+      "ecology": "special",
+      "notes": "Native ash/heat/substrate feature; do not infer living vs dead from name.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:bamboo_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "round",
+      "recommended_shape": "slender",
+      "ecology": "special",
+      "notes": "Dedicated bamboo generation/segmented stem behavior; generic tree unsuitable.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:baobab_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "baobab",
+      "recommended_shape": "baobab",
+      "ecology": "dry",
+      "notes": "Bottle trunk, broad sparse crown; retain flowering/ripe provider and native substrate.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:blackwood_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "wide",
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Large dark scaffold candidate; validate native biome and canopy.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:brimwood_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "round",
+      "recommended_shape": "dead",
+      "ecology": "special",
+      "notes": "Dedicated native dimension/heat/ground semantics.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:cobalt_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "round",
+      "recommended_shape": "wide",
+      "ecology": "special",
+      "notes": "Native cobalt root and dimension adapter required.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:cypress_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "conifer",
+      "recommended_shape": "conifer",
+      "ecology": "special",
+      "notes": "Verify native climate and wetland/upland behavior; narrow crown candidate.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:dead_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "dead",
+      "recommended_shape": "dead",
+      "ecology": "dead",
+      "notes": "Snags and grounded deadfall; not ordinary living trees.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:eucalyptus_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "tropical",
+      "recommended_shape": "tropical",
+      "ecology": "special",
+      "notes": "Tall branching; actual native climate/placement decides, not name.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:joshua_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "savanna",
+      "recommended_shape": "savanna",
+      "ecology": "dry",
+      "notes": "Forked desert form; native drought substrate, avoid vine/moss.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:kapok_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "tropical",
+      "recommended_shape": "tropical",
+      "ecology": "tropical",
+      "notes": "Tall layered crown and buttress roots.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:larch_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "conifer",
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Narrow deciduous conifer; preserve golden/native leaves.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:magnolia_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "round",
+      "recommended_shape": "blossom",
+      "ecology": "flowering",
+      "notes": "Broad flowering crown, preserve leaf color provider.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:maple_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "round",
+      "recommended_shape": "round",
+      "ecology": "temperate",
+      "notes": "Irregular broad crown; native seasonal leaf provider weights.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:mauve_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "round",
+      "recommended_shape": "blossom",
+      "ecology": "special",
+      "notes": "Native colored foliage and exact feature semantics.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:palm_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "palm",
+      "recommended_shape": "palm",
+      "ecology": "coastal",
+      "notes": "Curved trunk and distinct fronds; native sand, fruit and water constraints.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:pine_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "conifer",
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Open uneven whorls; preserve source size and climatic range.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:redwood_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "redwood",
+      "recommended_shape": "redwood",
+      "ecology": "boreal",
+      "notes": "Old-growth large conifers; no unrestricted giant replacements.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:silver_birch_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "slender",
+      "recommended_shape": "slender",
+      "ecology": "temperate",
+      "notes": "Slender pale bark; preserve native silver foliage.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:small_oak_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "round",
+      "recommended_shape": "round",
+      "ecology": "temperate",
+      "notes": "Keep native small size cap; never select giant geometry.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:socotra_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "round",
+      "recommended_shape": "savanna",
+      "ecology": "dry",
+      "notes": "Umbrella candidate, native drought constraints and species shape review.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "regions_unexplored:willow_log",
+      "owner": "regions_unexplored",
+      "preview_shape": "willow",
+      "recommended_shape": "willow",
+      "ecology": "wetland",
+      "notes": "Drooping foliage curtains; native riparian substrate; verify dry/wet placement.",
+      "source_commit": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:aspen_log",
+      "owner": "natures_spirit",
+      "preview_shape": "slender",
+      "recommended_shape": "slender",
+      "ecology": "temperate",
+      "notes": "Slender clustered stands; seasonal foliage preserved.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:cedar_log",
+      "owner": "natures_spirit",
+      "preview_shape": "conifer",
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Layered conifer, native climate; cedar-specific silhouette refinement.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:coconut_log",
+      "owner": "natures_spirit",
+      "preview_shape": "palm",
+      "recommended_shape": "palm",
+      "ecology": "coastal",
+      "notes": "Fronds, native coastal soil and fruit semantics.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:cypress_log",
+      "owner": "natures_spirit",
+      "preview_shape": "conifer",
+      "recommended_shape": "conifer",
+      "ecology": "special",
+      "notes": "Verify native climate and wetland/upland behavior; narrow crown candidate.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:fir_log",
+      "owner": "natures_spirit",
+      "preview_shape": "conifer",
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Tiered narrow crown, preserve native frost foliage.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:ghaf_log",
+      "owner": "natures_spirit",
+      "preview_shape": "savanna",
+      "recommended_shape": "savanna",
+      "ecology": "dry",
+      "notes": "Sparse dry crown, retain native drought substrate.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:joshua_log",
+      "owner": "natures_spirit",
+      "preview_shape": "savanna",
+      "recommended_shape": "savanna",
+      "ecology": "dry",
+      "notes": "Forked desert form; native drought substrate, avoid vine/moss.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:larch_log",
+      "owner": "natures_spirit",
+      "preview_shape": "conifer",
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Narrow deciduous conifer; preserve golden/native leaves.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:mahogany_log",
+      "owner": "natures_spirit",
+      "preview_shape": "tropical",
+      "recommended_shape": "tropical",
+      "ecology": "tropical",
+      "notes": "Broad tall crown, native climate and root constraints.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:maple_log",
+      "owner": "natures_spirit",
+      "preview_shape": "round",
+      "recommended_shape": "round",
+      "ecology": "temperate",
+      "notes": "Irregular broad crown; native seasonal leaf provider weights.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:olive_log",
+      "owner": "natures_spirit",
+      "preview_shape": "savanna",
+      "recommended_shape": "savanna",
+      "ecology": "dry",
+      "notes": "Low gnarled crown, native Mediterranean/dry placement.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:palo_verde_log",
+      "owner": "natures_spirit",
+      "preview_shape": "savanna",
+      "recommended_shape": "savanna",
+      "ecology": "dry",
+      "notes": "Sparse desert-adapted branching; native blossoms, no wet accents.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:redwood_log",
+      "owner": "natures_spirit",
+      "preview_shape": "redwood",
+      "recommended_shape": "redwood",
+      "ecology": "boreal",
+      "notes": "Old-growth large conifers; no unrestricted giant replacements.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:saxaul_log",
+      "owner": "natures_spirit",
+      "preview_shape": "savanna",
+      "recommended_shape": "savanna",
+      "ecology": "dry",
+      "notes": "Dwarf desert form; preserve sparse source generation.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:sugi_log",
+      "owner": "natures_spirit",
+      "preview_shape": "conifer",
+      "recommended_shape": "conifer",
+      "ecology": "boreal",
+      "notes": "Tall conical form; native climate overrides generic cold defaults.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:willow_log",
+      "owner": "natures_spirit",
+      "preview_shape": "willow",
+      "recommended_shape": "willow",
+      "ecology": "wetland",
+      "notes": "Drooping foliage curtains; native riparian substrate; verify dry/wet placement.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    },
+    {
+      "id": "natures_spirit:wisteria_log",
+      "owner": "natures_spirit",
+      "preview_shape": "willow",
+      "recommended_shape": "willow",
+      "ecology": "flowering",
+      "notes": "Drooping flowering clusters, preserve partial/full flower providers; not automatically wetland.",
+      "source_commit": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "source_status": "inventory candidate",
+      "runtime_approved": false,
+      "fallback": "retain original; no guessed biome IDs"
+    }
+  ],
+  "special": [
+    {
+      "id": "minecraft:crimson_stem",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "minecraft:warped_stem",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "minecraft:crimson_hyphae",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "minecraft:warped_hyphae",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "minecraft:bamboo_block",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "minecraft:mangrove_roots",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "minecraft:muddy_mangrove_roots",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "biomeswevegone:attached_pale_pumpkin_stem",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "biomeswevegone:brown_mushroom_stem",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "biomeswevegone:florus_stem",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "biomeswevegone:pale_pumpkin_stem",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "biomeswevegone:spirit_roots",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "biomeswevegone:white_mushroom_stem",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "regions_unexplored:blue_bioshroom_hyphae",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "regions_unexplored:blue_bioshroom_stem",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "regions_unexplored:cobalt_roots",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "regions_unexplored:green_bioshroom_hyphae",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "regions_unexplored:green_bioshroom_stem",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "regions_unexplored:pink_bioshroom_hyphae",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "regions_unexplored:pink_bioshroom_stem",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "regions_unexplored:yellow_bioshroom_hyphae",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "regions_unexplored:yellow_bioshroom_stem",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "natures_spirit:desert_turnip_stem",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    },
+    {
+      "id": "natures_spirit:lotus_stem",
+      "action": "classify as native special tree or non-tree; dedicated adapter; preserve original"
+    }
+  ],
+  "later_versions": [
+    {
+      "id": "minecraft:pale_oak_log",
+      "action": "not enabled for 1.21.1"
+    },
+    {
+      "id": "minecraft:pale_oak_wood",
+      "action": "not enabled for 1.21.1"
+    },
+    {
+      "id": "minecraft:pale_oak_leaves",
+      "action": "not enabled for 1.21.1"
+    }
+  ]
+}
