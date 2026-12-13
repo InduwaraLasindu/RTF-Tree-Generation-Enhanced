@@ -22,6 +22,6 @@ class DecorationTests(unittest.TestCase):
         roles=set(patch[3::5]);self.assertIn(8,roles);self.assertIn(5,roles)
         self.assertEqual(decorate(b,"tropical",170,tier,"clean"),[])
     def test_no_guessed_modded_ids(self):
-        p=[{"namespace":"demo","log":"demo:a_log","leaf":"demo:a_leaves","features":["demo:tree"]},{"namespace":"demo","log":"demo:a_log","leaf":"demo:b_leaves","features":["demo:tree"]}]
+        p=[{"namespace":"demo","shape":"round","log":"demo:a_log","leaf":"demo:a_leaves","features":["demo:tree"]},{"namespace":"demo","shape":"round","log":"demo:a_log","leaf":"demo:b_leaves","features":["demo:tree"]}]
         enrich_profiles(p,{"mods":[{"namespace":"demo","logs":["a_log"],"wood":["a_wood"],"leaves":["a_leaves","b_leaves"]}]})
         self.assertEqual(p[0]["wood"],"demo:a_wood");self.assertIsNone(p[0]["stripped"]);self.assertEqual(p[0]["alternate_leaves"],["demo:b_leaves"])
