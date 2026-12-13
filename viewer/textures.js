@@ -23,7 +23,8 @@ const BlockTextures=(()=>{
   const streak=Array.from({length:size},()=>r()), leafGrid=Array.from({length:64},()=>r());
   for(let y=0;y<size;y++)for(let x=0;x<size;x++){
    const i=(y*size+x)*4;let rgb=b,t=0,a=255;
-   if(kind==="vine"){
+   if(kind==="pane"){rgb=/light_blue/.test(id)?[154,210,222]:/pink/.test(id)?[211,142,167]:[118,158,94];a=(x<2||x>29||y<2||y>29||Math.abs(x+y-32)<2)?255:0;t=(r()-.5)*12;
+   }else if(kind==="vine"){
     rgb=[77,121,46];const stem=Math.abs(x-(15+Math.round(4*Math.sin(y*.35))))<2;const blade=(y%8<4&&Math.abs(x-16)<9&&r()>.30);a=stem||blade?255:0;t=(r()-.5)*40;
    }else if(kind==="moss"){rgb=[87,120,43];t=(r()-.5)*45;}
    else if(kind==="mushroom"){rgb=y<15?[147,104,63]:[183,162,124];a=(y<15&&Math.abs(x-16)<12-y*.15)||(y>=15&&Math.abs(x-16)<3)?255:0;t=(r()-.5)*24;}
@@ -42,6 +43,8 @@ const BlockTextures=(()=>{
  }
  function paths(id,kind){
   const [ns,name]=names(id),root="assets/"+ns+"/textures/block/";
+  if(kind==="pane")return[root+name.replace(/_pane$/,"")+".png",root+name+"_top.png"];
+  if(kind==="builder"){const stem=name.replace(/_(fence_gate|fence|stairs|slab|button)$/,"");return[root+name+".png",root+stem+"_planks.png"];}
   if(kind==="snow")return[root+"snow.png"];
   if(kind==="moss")return[root+"moss_block.png",root+"moss_carpet.png"];
   if(kind==="end")return[root+name+"_top.png",root+name+"_end.png",root+name+".png"];

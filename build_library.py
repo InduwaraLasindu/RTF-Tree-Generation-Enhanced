@@ -66,7 +66,7 @@ def build(out, selected=None, audit=None):
     known_leaves={m['namespace']+':'+x for m in inv['mods'] for x in m['leaves']}
     missing_leaves=sorted(known_leaves-{v['leaf'] for v in p if v['leaf']})
     shapes=selected or list(SHAPES)
-    manifest={"schema":3,"geometry_version":"2.1-decorations","decoration_styles":list(STYLES),"variants_per_shape":200,"profiles":p,"unresolved_logs":u,"unpaired_leaves":missing_leaves,"manual_feature_review":manual,"shapes":{}}
+    manifest={"schema":3,"geometry_version":"2.2-builder-details","rarity_policy":json.loads((ROOT/"catalog/rarity_policy.json").read_text()),"decoration_styles":list(STYLES),"variants_per_shape":200,"profiles":p,"unresolved_logs":u,"unpaired_leaves":missing_leaves,"manual_feature_review":manual,"shapes":{}}
     for f in ("index.html","viewer.js","style.css","selection.js","textures.js","renderer.js","decorations.js"):
         shutil.copyfile(ROOT/"viewer"/f,out/f)
     for shape in shapes:

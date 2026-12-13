@@ -44,6 +44,7 @@ async function load(){
 }
 function rebuild(){if(!model||!renderer||!profile())return;const p=profile();decorated=decorateModel(model,$("decorStyle").value,p,$("biome").value);renderer.mesh(decorated,$("leaves").checked&&p.leaf!==null,$("snow").checked,$("vines").checked);
  const c=decorated.roleCounts||{};$("accentInfo").textContent=decorated.style+": "+(c[5]||0)+" bark · "+(c[6]||0)+" stripped · "+(c[7]||0)+" alternate foliage · "+(c[8]||0)+" vines · "+(c[9]||0)+" moss · "+(c[10]||0)+" mushrooms · "+(c[11]||0)+" snow layers.";
+ $("builderInfo").textContent=decorated.style==="builder"?((c[12]||0)+" fences · "+(c[13]||0)+" trapdoors · "+(c[14]||0)+" panes · "+(c[15]||0)+" slabs · "+(c[16]||0)+" stairs · "+(c[17]||0)+" knots · "+(c[18]||0)+" gates. Max 24 detail blocks; unavailable mod materials omitted."):"Builder showcase can be selected manually; uncommon in Random Tree.";
  if(activeTree){activeTree={...activeTree,style:$("decorStyle").value,biome:$("biome").value};history.replaceState(null,"",linkFor(activeTree));refreshSaved();}draw();}
 function draw(){if(frame)return;frame=requestAnimationFrame(()=>{frame=0;renderer?.draw(angle,elevation,Number($("zoom").value));});}
 function cycle(delta){let s=$("variant");if(!s.options.length)return;s.selectedIndex=(s.selectedIndex+delta+s.options.length)%s.options.length;load();}
@@ -57,7 +58,7 @@ function openTree(t){
  options($("tier"),[["all","All growth stages"],...[...new Set(rows.map(r=>r.tier))].map(v=>[v,v.replaceAll("_"," ")])]);
  options($("variant"),rows.map(r=>[r.index,String(r.index+1).padStart(3,"0")+" · "+r.tier.replaceAll("_"," ")]));$("variant").value=String(t.variant);$("decorStyle").value=catalog.decoration_styles?.includes(t.style)?t.style:"natural";if(t.biome&&[...$("biome").options].some(o=>o.value===t.biome))$("biome").value=t.biome;load();return true;
 }
-function chooseRandom(){if(!catalog)return;const pick=randomTree(catalog,treeRef());if(pick){const styles=catalog.decoration_styles||["natural"];openTree({profile:pick.profile.id,shape:pick.profile.shape,variant:pick.variant.index,style:styles[Math.floor(Math.random()*styles.length)]});}}
+function chooseRandom(){if(!catalog)return;const pick=randomTree(catalog,treeRef());if(pick){openTree({profile:pick.profile.id,shape:pick.profile.shape,variant:pick.variant.index,style:randomStyle(catalog,pick.variant)});}}
 function restoreHash(){const q=new URLSearchParams(location.hash.slice(1)),t={profile:q.get("profile"),shape:q.get("shape"),variant:Number(q.get("variant")),style:q.get("style")||"natural",biome:q.get("biome")||"all"};return t.profile&&t.shape&&q.has("variant")&&Number.isInteger(t.variant)&&openTree(t);}
 function resetCamera(){angle=.72;elevation=.28;$("zoom").value=1;draw();}
 function spinTick(t){if(!$("spin").checked){spinFrame=0;lastSpin=0;return;}if(lastSpin)angle+=Math.min(t-lastSpin,80)*.0004;lastSpin=t;draw();spinFrame=requestAnimationFrame(spinTick);}

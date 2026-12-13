@@ -16,7 +16,7 @@
   <label>Material profile<select id="profile"></select></label>
   <label>Geometry family<select id="shape"></select></label>
   <label>Size / growth stage<select id="tier"></select></label>
-  <label>Variant<select id="variant"></select></label><label>Material &amp; vegetation style<select id="decorStyle"><option value="natural">Natural / biome-aware</option><option value="lush">Lush &amp; overgrown</option><option value="weathered">Weathered bark &amp; deadwood</option><option value="frost">Frosted woodland</option><option value="clean">Clean / base tree</option></select></label>
+  <label>Variant<select id="variant"></select></label><label>Material &amp; vegetation style<select id="decorStyle"><option value="natural">Natural / biome-aware</option><option value="lush">Lush &amp; overgrown</option><option value="weathered">Weathered bark &amp; deadwood</option><option value="frost">Frosted woodland</option><option value="builder">Builder showcase · uncommon</option><option value="clean">Clean / base tree</option></select></label>
   <div class="buttons"><button id="prev">← Previous</button><button id="next">Next →</button></div>
   <button id="resetFilters">Clear filters</button>
   <details id="savedPanel"><summary>Saved trees <span id="savedCount">0</span></summary><div id="savedList"></div><p class="small">Stored on this device only.</p></details>
@@ -31,7 +31,7 @@
   <div class="statusline" id="status" role="status">Loading catalogue…</div>
   <div class="buttons actions"><button id="exportTree" disabled>Export voxel JSON</button><button id="copyId" disabled>Copy tree ID</button></div>
   <p id="notice" role="status" class="notice"></p>
-  <details><summary>Tree materials and verification</summary><dl id="materialInfo"></dl><p id="accentInfo"></p><p>Preview geometry is not a verified world-generation replacement. Default textures are original approximations; imported artwork uses matching paths, not full Minecraft block model and biome tint emulation. Snow is a visual overlay.</p></details>
+  <details><summary>Tree materials and verification</summary><dl id="materialInfo"></dl><p id="accentInfo"></p><p id="builderInfo"></p><p>Preview geometry is not a verified world-generation replacement. Default textures are original approximations; imported artwork uses matching paths, not full Minecraft block model and biome tint emulation. Snow is a visual overlay.</p></details>
   <details><summary>Unpaired foliage and coverage gaps</summary><p id="unpaired"></p></details>
  </section>
 </main>

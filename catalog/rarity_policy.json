@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "status": "preview policy; future runtime integration must enforce before generation",
+  "builder": {
+    "eligible_tiers": [
+      "small",
+      "medium",
+      "large",
+      "old_growth",
+      "rare",
+      "deadfall"
+    ],
+    "random_viewer_probability": 0.04,
+    "proposed_worldgen_probability_per_eligible_tree": 0.035,
+    "proposed_max_fraction_all_trees": 0.025,
+    "proposed_max_per_16_chunks": 2,
+    "max_extra_blocks_per_tree": 24,
+    "block_entities_allowed": false,
+    "redstone_activation_allowed": false,
+    "glass_panes_max": 4,
+    "notes": "Initial tunable values, not measured worldgen cost. Use deterministic world-coordinate region quota in runtime; preserve ordinary trees. Do not count preview choices as spawn rates."
+  }
+}

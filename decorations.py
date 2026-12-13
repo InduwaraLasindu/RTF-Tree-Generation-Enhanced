@@ -9,8 +9,9 @@ Base roles 0..2 = log axis, 3 = leaf distance; patch roles:
 import random
 from generate import seed_for, state, encode, decode
 from advanced import LOG, LEAF
+import builder_details as builder
 
-STYLES=("natural","lush","weathered","frost","clean")
+STYLES=("natural","lush","weathered","frost","clean","builder")
 DIRECTIONS={0:("east",(1,0,0)),1:("west",(-1,0,0)),4:("south",(0,0,1)),5:("north",(0,0,-1))}
 HUMID={"tropical","mangrove","willow"}
 DRY={"savanna","baobab","palm","dead"}
@@ -22,6 +23,11 @@ def within(p):return abs(p[0])<=15 and 1<=p[1]<=40 and abs(p[2])<=15
 def decorate(b,shape,index,tier,style):
     if style not in STYLES:raise ValueError(style)
     if style=="clean":return []
+    if style=="builder":
+        flat=decorate(b,shape,index,tier,"natural")
+        patch={tuple(flat[i:i+3]):tuple(flat[i+3:i+5]) for i in range(0,len(flat),5)}
+        patch.update(builder.details(b,patch,shape,index,tier))
+        return [n for p,(role,data) in sorted(patch.items()) for n in (*p,role,data)]
     rng=random.Random(seed_for("decor-v1",shape,index,style))
     wood={p for p,s in b.items() if s[0]==LOG}
     leaf={p for p,s in b.items() if s[0]==LEAF}
@@ -78,7 +84,10 @@ def decorate(b,shape,index,tier,style):
     return [n for p,(role,data) in sorted(patch.items()) for n in (*p,role,data)]
 
 def validate_patch(b,patch):
+    extra={p:v for p,v in patch.items() if v[0]>=12}
+    if extra:builder.validate(b,{p:v for p,v in patch.items() if v[0]<12},extra)
     for p,(role,data) in patch.items():
+        if role>=12:continue
         assert within(p)
         if role in (5,6):
             assert p in b and b[p][0]==LOG and data in (0,1,2)
@@ -111,6 +120,7 @@ def enrich_profiles(profiles,inventory):
         alternatives=sorted({q["leaf"] for q in profiles if q["leaf"] and q["leaf"]!=p["leaf"] and q["namespace"]==p["namespace"] and q["log"]==p["log"] and shared.intersection(q.get("features",[]))})
         p["alternate_leaves"]=alternatives
         p["decoration_styles"]=list(STYLES)
+        p["builder_materials"]=builder.palette(p,inventory)
     return profiles
 
 def resolve(b,flat,profile,alternate=None):
@@ -137,4 +147,7 @@ def resolve(b,flat,profile,alternate=None):
         elif role==9:out[p]=state("minecraft:moss_carpet")
         elif role==10:out[p]=state("minecraft:brown_mushroom")
         elif role==11:out[p]=state("minecraft:snow",layers=str(data))
+        elif role>=12:
+            resolved=builder.state_for(role,data,profile)
+            if resolved:out[p]=resolved
     return out

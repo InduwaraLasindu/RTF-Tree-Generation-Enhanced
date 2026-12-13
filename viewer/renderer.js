@@ -20,11 +20,11 @@ class VoxelRenderer {
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);this.count=0;this.center=[0,0,0];this.span=1;
  }
  async materials(profile, stillCurrent=()=>true){
-  const tiles=await Promise.all([BlockTextures.tile(profile.log,"side"),BlockTextures.tile(profile.log,"end"),BlockTextures.tile(profile.leaf,"leaf"),BlockTextures.tile("minecraft:snow","snow"),BlockTextures.tile(profile.wood||profile.log,"side"),BlockTextures.tile(profile.stripped||profile.log,"side"),BlockTextures.tile(profile.stripped||profile.log,"end"),BlockTextures.tile(profile.alternate_leaves?.[0]||profile.leaf,"leaf"),BlockTextures.tile("minecraft:vine","vine"),BlockTextures.tile("minecraft:moss_carpet","moss"),BlockTextures.tile("minecraft:brown_mushroom","mushroom")]);
+  const tiles=await Promise.all([BlockTextures.tile(profile.log,"side"),BlockTextures.tile(profile.log,"end"),BlockTextures.tile(profile.leaf,"leaf"),BlockTextures.tile("minecraft:snow","snow"),BlockTextures.tile(profile.wood||profile.log,"side"),BlockTextures.tile(profile.stripped||profile.log,"side"),BlockTextures.tile(profile.stripped||profile.log,"end"),BlockTextures.tile(profile.alternate_leaves?.[0]||profile.leaf,"leaf"),BlockTextures.tile("minecraft:vine","vine"),BlockTextures.tile("minecraft:moss_carpet","moss"),BlockTextures.tile("minecraft:brown_mushroom","mushroom"),...["fence","trapdoor","pane","slab","stairs","button","fence_gate"].map(k=>BlockTextures.tile(profile.builder_materials?.[k]||profile.log,k==="pane"?"pane":"builder"))]);
   if(!stillCurrent())return null;
-  const atlas=document.createElement("canvas");atlas.width=256;atlas.height=256;const c=atlas.getContext("2d");c.imageSmoothingEnabled=false;
+  const atlas=document.createElement("canvas");atlas.width=512;atlas.height=256;const c=atlas.getContext("2d");c.imageSmoothingEnabled=false;
   // 64x64 tiles padded by repeating edge pixels, to prevent mipmap atlas seams.
-  for(let i=0;i<tiles.length;i++){let x=(i%4)*64,y=Math.floor(i/4)*64,t=tiles[i].canvas;c.drawImage(t,x+16,y+16,32,32);
+  for(let i=0;i<tiles.length;i++){let x=(i%8)*64,y=Math.floor(i/8)*64,t=tiles[i].canvas;c.drawImage(t,x+16,y+16,32,32);
    c.drawImage(t,0,0,1,32,x,y+16,16,32);c.drawImage(t,31,0,1,32,x+48,y+16,16,32);
    c.drawImage(t,0,0,32,1,x+16,y,32,16);c.drawImage(t,0,31,32,1,x+16,y+48,32,16);
    for(const [sx,sy,dx,dy] of [[0,0,0,0],[31,0,48,0],[0,31,0,48],[31,31,48,48]])c.drawImage(t,sx,sy,1,1,x+dx,y+dy,16,16);
@@ -42,11 +42,34 @@ class VoxelRenderer {
   const corners=[[[1,0,0],[1,1,0],[1,1,1],[1,0,1]],[[0,0,1],[0,1,1],[0,1,0],[0,0,0]],[[0,1,0],[0,1,1],[1,1,1],[1,1,0]],[[0,0,1],[0,0,0],[1,0,0],[1,0,1]],[[1,0,1],[1,1,1],[0,1,1],[0,0,1]],[[0,0,0],[0,1,0],[1,1,0],[1,0,0]]];
   const out=[],lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
   function quad(x,y,z,points,tile,light,rotate=false){
-   const u0=((tile%4)*64+16+.5)/256,v0=(Math.floor(tile/4)*64+16+.5)/256,du=31/256;
-   for(const j of [0,1,2,0,2,3]){const p=points[j];let u=j>=2?1:0,w=j===1||j===2?0:1;if(rotate){let old=u;u=w;w=1-old;}out.push(x+p[0],y+p[1],z+p[2],u0+u*du,v0+w*du,light);}
+   const u0=((tile%8)*64+16+.5)/512,v0=(Math.floor(tile/8)*64+16+.5)/256,du=31/512,dv=31/256;
+   for(const j of [0,1,2,0,2,3]){const p=points[j];let u=j>=2?1:0,w=j===1||j===2?0:1;if(rotate){let old=u;u=w;w=1-old;}out.push(x+p[0],y+p[1],z+p[2],u0+u*du,v0+w*dv,light);}
   }
+  function box(x,y,z,a,b,tile){
+   for(let f=0;f<6;f++)quad(x,y,z,corners[f].map(p=>p.map((n,i)=>a[i]+n*(b[i]-a[i]))),tile,[.81,.70,1,.52,.89,.74][f]);
+  }
+  const horizontal=[[1,0,0],[-1,0,0],[0,0,1],[0,0,-1]];
   for(const [x,y,z,role,data] of vox.values()){
    [x,y,z].forEach((n,k)=>{lo[k]=Math.min(lo[k],n);hi[k]=Math.max(hi[k],n+1);});
+   if(role>=12){
+    const tile=role-1;
+    if(role===12||role===14){
+     const pane=role===14,w=pane?1/16:2/16;
+     box(x,y,z,[.5-w,0,.5-w],[.5+w,1,.5+w],tile);
+     const mask=pane&&data===0?15:data;
+     for(let f=0;f<4;f++)if(mask&(1<<f)){
+      const d=horizontal[f],a=[.5-w,0,.5-w],b=[.5+w,1,.5+w];
+      const ax=d[0]?0:2;if(d[ax]>0)b[ax]=1;else a[ax]=0;
+      if(pane)box(x,y,z,a,b,tile);else for(const h of [.375,.75]){a[1]=h;b[1]=h+.1875;box(x,y,z,a,b,tile);}
+     }
+    }else if(role===13||role===17){
+     const d=horizontal[data],a=role===13?[0,0,0]:[.3125,.375,.3125],b=role===13?[1,1,1]:[.6875,.625,.6875],ax=d[0]?0:2,w=role===13?3/16:2/16;
+     if(d[ax]>0){a[ax]=1-w;b[ax]=1;}else{a[ax]=0;b[ax]=w;}box(x,y,z,a,b,tile);
+    }else if(role===15)box(x,y,z,[0,data?.5:0,0],[1,data?1:.5,1],tile);
+    else if(role===16){box(x,y,z,[0,0,0],[1,.5,1],tile);const d=horizontal[data],a=[0,.5,0],b=[1,1,1],ax=d[0]?0:2;if(d[ax]>0)a[ax]=.5;else b[ax]=.5;box(x,y,z,a,b,tile);}
+    else if(role===18){const ax=data<2?2:0,a=[.375,.375,.375],b=[.625,.5625,.625];a[ax]=0;b[ax]=1;box(x,y,z,a,b,tile);a[1]=.75;b[1]=.9375;box(x,y,z,a,b,tile);}
+    continue;
+   }
    if(role===8){const f=data,pts=corners[f].map(p=>p.map((v,k)=>v-dirs[f][k]*.012));quad(x,y,z,pts,8,.89);continue;}
    if(role===10){quad(x,y,z,[[.12,0,.12],[.12,.8,.12],[.88,.8,.88],[.88,0,.88]],10,.92);quad(x,y,z,[[.88,0,.12],[.88,.8,.12],[.12,.8,.88],[.12,0,.88]],10,.83);continue;}
    const thin=role===4||role===9||role===11,height=role===9?1/16:thin?Math.max(1,data||1)/8:1;
