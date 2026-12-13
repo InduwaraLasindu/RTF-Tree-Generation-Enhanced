@@ -5,6 +5,7 @@ import shutil
 from pathlib import Path
 from advanced import SHAPES, LOG, LEAF, build_shape
 from generate import FAMILIES, MOD_HINTS, state, encode
+from catalog.derive_profiles import derive
 
 ROOT=Path(__file__).resolve().parent
 # Explicit candidate pairs: source assets exist, but feature-provider/biome audit is required before replacement.
@@ -44,12 +45,26 @@ def profiles(inventory):
 def dump(path,value):
     path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,separators=(",",":"))+"\n")
 
-def build(out, selected=None):
+def build(out, selected=None, audit=None):
     out.mkdir(parents=True,exist_ok=True)
     inv=json.loads((ROOT/"catalog/inventory.json").read_text())
     p,u=profiles(inv)
+    manual=[]
+    if audit:
+        pairs,manual=derive(audit)
+        # Owner namespace describes the biome mod whose source feature uses the materials.
+        # Never change an observed block ID to match the owner namespace.
+        indexed={(v['namespace'],v['log'],v['leaf']):v for v in p}
+        for v in pairs:
+            key=(v['owner'],v['log'],v['leaf']);entry=indexed.get(key)
+            if entry is None:
+                name=v['log'].split(':')[-1].removesuffix('_log').removesuffix('_wood')
+                entry={'id':v['owner']+'/'+v['log']+'/'+v['leaf'],'namespace':v['owner'],'log':v['log'],'leaf':v['leaf'],'shape':shape_for(name),'wood':None};p.append(entry);indexed[key]=entry
+            entry.update({'status':'Source provider observed; mixture preview only' if v['provider_mixture'] else 'Source provider observed; runtime approval pending','features':v['features'],'biomes':v['biomes'],'provider_mixture':v['provider_mixture']})
+    known_leaves={m['namespace']+':'+x for m in inv['mods'] for x in m['leaves']}
+    missing_leaves=sorted(known_leaves-{v['leaf'] for v in p if v['leaf']})
     shapes=selected or list(SHAPES)
-    manifest={"schema":2,"geometry_version":"2.0-preview","variants_per_shape":200,"profiles":p,"unresolved_logs":u,"shapes":{}}
+    manifest={"schema":2,"geometry_version":"2.0-preview","variants_per_shape":200,"profiles":p,"unresolved_logs":u,"unpaired_leaves":missing_leaves,"manual_feature_review":manual,"shapes":{}}
     for f in ("index.html","viewer.js","style.css"):
         shutil.copyfile(ROOT/"viewer"/f,out/f)
     for shape in shapes:
@@ -72,5 +87,5 @@ def build(out, selected=None):
     return manifest
 
 if __name__=="__main__":
-    ap=argparse.ArgumentParser();ap.add_argument("--out",type=Path,default=ROOT/"site");ap.add_argument("--shape",choices=list(SHAPES),action="append")
-    args=ap.parse_args();build(args.out,args.shape)
+    ap=argparse.ArgumentParser();ap.add_argument("--out",type=Path,default=ROOT/"site");ap.add_argument("--shape",choices=list(SHAPES),action="append");ap.add_argument("--audit",type=Path)
+    args=ap.parse_args();build(args.out,args.shape,json.loads(args.audit.read_text()) if args.audit else None)

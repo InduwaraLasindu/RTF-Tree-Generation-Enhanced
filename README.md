@@ -21,3 +21,6 @@ Python 3.12, no third-party packages needed:
     python -m http.server 8000 --directory site
 
 Generated geometry is not committed. The catalogue holds semantic voxel roles; material previews use source-inventoried candidate IDs, not validated runtime replacements. Current status: inventory and geometry/viewer source implementation; runtime add-on, mod registry validation, complete tree feature replacement, forest ecology and game playtests remain pending. Do not install as a finished mod.
+
+### Source biome evidence
+The catalogue workflow runs the pinned feature-graph audit before generating the website. The viewer includes observed source log/foliage provider combinations and filters by source biome, reports unpaired foliage, and distinguishes mixed-provider previews from verified replacements. To reproduce locally, run the auditor against the pinned source roots or installed jars and pass `--audit audit/feature-graph.json` to `build_library.py`. The published inventory and audit remain incomplete until a runtime registry dump is supplied.
