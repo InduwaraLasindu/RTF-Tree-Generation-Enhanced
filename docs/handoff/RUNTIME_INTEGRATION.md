@@ -44,3 +44,6 @@ Never fall back after partial mutation without rollback. Do not increase attempt
 
 ## Packaging
 Recommended integrated feature flag (proposed name enhancedTreeLibrary) off by default until tests. Separate ecology and builder detail switches. External add-on is valid if it can hook the same lifecycle; version-lock RTF/MC, optional biome mods, no hard references to absent mod classes. No client-only viewer code on server. Use resource snapshot immutable cache, reload validation and namespace rtf_treepack. Never generate Python structures on chunk-generation thread. Existing chunks unchanged. Version-specific manifests, DataVersion and tests for future ports.
+
+## Exact source route ledger
+handoff/rtf_existing_routes.json contains all 20 existing tree replacement routes (including separate bamboo and river roots), exact biome whitelists, source placed-feature constants and the original RTF registration expressions including placement and available selector settings. It also records the three forest/flower ground vegetation routes. Use it as source evidence; runtime holder availability and current preset setting still decide applicability. For the full source files follow the pinned source paths. Do not substitute an ecological density estimate for those existing placement expressions.

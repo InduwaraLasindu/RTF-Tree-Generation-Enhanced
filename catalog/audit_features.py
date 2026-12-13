@@ -124,8 +124,29 @@ def audit(db,sources):
         if typ=="minecraft:tree" or found or TREE_WORD.search(id.split(":")[-1]) or TREE_WORD.search(typ.split(":")[-1]):
             terminal[id]={"id":id,"type":typ,"materials":found,"source":sources["configured_feature"][id],"status":"unreferenced by scanned biome graphs; review"}
     for key,entry in terminal.items():entry["biomes"]=sorted(graph[key])
+    # Retain every native vegetation root, not only tree candidates. Source order and
+    # original placement arrays are required by the receiving integration team.
+    vegetation={}
+    for biome,obj in sorted(db["biome"].items()):
+        steps=obj.get("features",[])
+        roots=steps[9] if isinstance(steps,list) and len(steps)>9 else []
+        records=[]
+        if isinstance(roots,list):
+            for index,root in enumerate(roots):
+                placed_id=qualify(root) if isinstance(root,str) and not root.startswith("#") else None
+                placed=db["placed_feature"].get(placed_id) if placed_id else root if isinstance(root,dict) else None
+                configured=placed.get("feature") if isinstance(placed,dict) else None
+                configured_id=qualify(configured) if isinstance(configured,str) and not configured.startswith("#") else None
+                cfg=db["configured_feature"].get(configured_id) if configured_id else configured if isinstance(configured,dict) else None
+                records.append({"index":index,"original_root":root if isinstance(root,str) else None,
+                    "placed_id":placed_id,"placed_source":sources["placed_feature"].get(placed_id),
+                    "placement_modifiers":placed.get("placement") if isinstance(placed,dict) else None,
+                    "configured_id":configured_id,"configured_type":cfg.get("type") if isinstance(cfg,dict) else None,
+                    "configured_source":sources["configured_feature"].get(configured_id),
+                    "status":"source-resolved; retain native until approved" if isinstance(cfg,dict) else "unresolved; retain native"})
+        vegetation[biome]=records
     return {"terminals":sorted(terminal.values(),key=lambda e:e["id"]),"assignments":assignments,"unresolved":unresolved,
-            "counts":{k:len(v) for k,v in db.items()}}
+            "vegetation_roots":vegetation,"counts":{k:len(v) for k,v in db.items()}}
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("inputs",nargs="+",type=Path);p.add_argument("--out",required=True,type=Path);a=p.parse_args()

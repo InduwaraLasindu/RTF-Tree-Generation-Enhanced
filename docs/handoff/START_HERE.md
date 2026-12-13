@@ -29,3 +29,5 @@ C. Special adapters for wetland, fungi, roots, fruits, weighted foliage, code-de
 D. Optional ecology coordinator and native understory/deadwood changes, measured against baseline.
 E. Builder accents, bounded update/cache budget, actual screenshot review, performance and compatibility tests.
 F. Expand every species-specific geometry and more mods/version branches. Keep feature disabled by default until gates pass. Preserve original on missing evidence.
+
+The exact existing RTF vanilla routes and grass/flower routes are checked in as handoff/rtf_existing_routes.json. The generated biome ledger records native vegetation roots for every scanned source biome, including non-tree roots and unmatched trees.

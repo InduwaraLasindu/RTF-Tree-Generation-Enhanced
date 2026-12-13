@@ -1,0 +1,368 @@
+{
+  "schema": 1,
+  "source_commit": "f724ac574c2d192dbb3cfb601f20b083ba9f0f91",
+  "source_paths": [
+    "common/src/main/java/raccoonman/reterraforged/data/worldgen/preset/PresetBiomeModifierData.java",
+    "common/src/main/java/raccoonman/reterraforged/data/worldgen/preset/PresetPlacedFeatures.java",
+    "common/src/main/java/raccoonman/reterraforged/data/worldgen/preset/PresetConfiguredFeatures.java"
+  ],
+  "condition": "miscellaneous.customBiomeFeatures",
+  "generation_step": "VEGETAL_DECORATION",
+  "routes": [
+    {
+      "modifier_constant": "REPLACE_PLAINS_TREES",
+      "biome_whitelist": [
+        "minecraft:river",
+        "minecraft:plains",
+        "minecraft:sunflower_plains"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_PLAINS"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.PLAINS_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.PLAINS_TREES",
+      "source_placement_registration": "PlacementUtils.register(ctx, PLAINS_TREES, features.getOrThrow(PresetConfiguredFeatures.PLAINS_TREES), RTFPlacementModifiers.countExtra(0, 0.05F, 1), InSquarePlacement.spread(), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, PLAINS_TREES, Feature.RANDOM_SELECTOR, makeRandom(oakForestBees005, List.of(\n\t\t\t\tmakeWeighted(0.2F, oakForestBees005), \n\t\t\t\tmakeWeighted(0.3F, oakLargeBees005)\n\t\t\t)));",
+      "proposed_ecology": "open",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_FOREST_TREES",
+      "biome_whitelist": [
+        "minecraft:forest"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_BIRCH_AND_OAK"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.FOREST_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.FOREST_TREES",
+      "source_placement_registration": "PlacementUtils.register(ctx, FOREST_TREES, features.getOrThrow(PresetConfiguredFeatures.FOREST_TREES), poisson(trees, 5, 0.25F, 0.3F, 150, 0.5F), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, FOREST_TREES, Feature.RANDOM_SELECTOR, makeRandom(oakForestBees0002, List.of(\n\t\t\t\tmakeWeighted(0.2F, oakForestBees0002), \n\t\t\t\tmakeWeighted(0.3F, oakLargeBees0002)\n\t\t\t)));",
+      "proposed_ecology": "temperate",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_FLOWER_FOREST_TREES",
+      "biome_whitelist": [
+        "minecraft:forest",
+        "minecraft:flower_forest"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_FLOWER_FOREST"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.FLOWER_FOREST_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.FLOWER_FOREST_TREES",
+      "source_placement_registration": "PlacementUtils.register(ctx, FLOWER_FOREST_TREES, features.getOrThrow(PresetConfiguredFeatures.FLOWER_FOREST_TREES), poisson(trees, 6, 0.25F, 0.1F, 500, 0.5F), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, FLOWER_FOREST_TREES, Feature.RANDOM_SELECTOR, makeRandom(birchForestBees002, List.of(\n\t\t\t\tmakeWeighted(0.2F, birchForestBees002), \n\t\t\t\tmakeWeighted(0.2F, makeTreeWithBees(PresetTemplatePaths.BIRCH_LARGE, 0.02F, Blocks.BIRCH_SAPLING)), \n\t\t\t\tmakeWeighted(0.2F, makeTreeWithBees(PresetTemplatePaths.OAK_FOREST, 0.02F, Blocks.OAK_SAPLING)), \n\t\t\t\tmakeWeighted(0.2F, makeTreeWithBees(PresetTemplatePaths.OAK_LARGE, 0.02F, Blocks.OAK_SAPLING))\n\t\t\t)));",
+      "proposed_ecology": "flowering",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_BIRCH_TREES",
+      "biome_whitelist": [
+        "minecraft:birch_forest",
+        "minecraft:old_growth_birch_forest"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_BIRCH",
+        "VegetationPlacements.BIRCH_TALL"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.BIRCH_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.BIRCH_TREES",
+      "source_placement_registration": "PlacementUtils.register(ctx, BIRCH_TREES, features.getOrThrow(PresetConfiguredFeatures.BIRCH_TREES), poisson(trees, 5, 0.25F, 0.25F, 175, 0.5F), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, BIRCH_TREES, RTFFeatures.CHANCE, makeChance(\n\t\t\t\tmakeChanceEntry(makeTreeWithBees(PresetTemplatePaths.BIRCH_LARGE, 0.002F, Blocks.BIRCH_SAPLING), 0.2F, RTFChanceModifiers.elevation(0.25F, 0.0F), RTFChanceModifiers.biomeEdge(0.1F, 0.3F)),\n\t\t\t\tmakeChanceEntry(makeTreeWithBees(PresetTemplatePaths.BIRCH_FOREST, 0.002F, Blocks.BIRCH_SAPLING), 0.2F, RTFChanceModifiers.elevation(0.3F, 0.0F), RTFChanceModifiers.biomeEdge(0.05F, 0.2F)),\n\t\t\t\tmakeChanceEntry(makeTreeWithBees(PresetTemplatePaths.BIRCH_SMALL, 0.002F, Blocks.BIRCH_SAPLING), 0.1F, RTFChanceModifiers.biomeEdge(0.25F, 0.0F)),\n\t\t\t\tmakeChanceEntry(makeTreeWithBees(PresetTemplatePaths.BIRCH_SMALL, 0.002F, Blocks.BIRCH_SAPLING), 0.1F, RTFChanceModifiers.elevation(0.25F, 0.65F))\n\t\t\t));",
+      "proposed_ecology": "temperate",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_DARK_FOREST_TREES",
+      "biome_whitelist": [
+        "minecraft:dark_forest"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.DARK_FOREST_VEGETATION"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.DARK_FOREST_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.DARK_FOREST_TREES",
+      "source_placement_registration": "PlacementUtils.register(ctx, DARK_FOREST_TREES, features.getOrThrow(PresetConfiguredFeatures.DARK_FOREST_TREES), poisson(trees, 5, 0.3F, 0.2F, 300, 0.5F), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, DARK_FOREST_TREES, Feature.RANDOM_SELECTOR, makeRandom(darkOakLarge, List.of(\n\t\t\t\tmakeWeighted(0.025F, hugeBrownMushroom),\n\t\t\t\tmakeWeighted(0.05F, hugeRedMushroom),\n\t\t\t\tmakeWeighted(0.3F, darkOakLarge),\n\t\t\t\tmakeWeighted(0.2F, darkOakSmall),\n\t\t\t\tmakeWeighted(0.05F, birchForest),\n\t\t\t\tmakeWeighted(0.025F, oakForest)\n\t\t\t)));",
+      "proposed_ecology": "temperate",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_SAVANNA_TREES",
+      "biome_whitelist": [
+        "minecraft:savanna",
+        "minecraft:savanna_plateau",
+        "minecraft:windswept_savanna"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_SAVANNA",
+        "VegetationPlacements.TREES_WINDSWEPT_SAVANNA"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.SAVANNA_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.SAVANNA_TREES",
+      "source_placement_registration": "PlacementUtils.register(ctx, SAVANNA_TREES, features.getOrThrow(PresetConfiguredFeatures.SAVANNA_TREES), RTFPlacementModifiers.countExtra(1, 0.1F, 1), InSquarePlacement.spread(), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, SAVANNA_TREES, Feature.RANDOM_SELECTOR, makeRandom(acaciaLarge, List.of(\n\t\t\t\tmakeWeighted(0.4F, acaciaLarge), \n\t\t\t\tmakeWeighted(0.15F, acaciaSmall)\n\t\t\t)));",
+      "proposed_ecology": "savanna",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_SWAMP_TREES",
+      "biome_whitelist": [
+        "minecraft:swamp"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_SWAMP"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.SWAMP_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.SWAMP_TREES",
+      "source_placement_registration": "PlacementUtils.register(ctx, SWAMP_TREES, features.getOrThrow(PresetConfiguredFeatures.SWAMP_TREES), RTFPlacementModifiers.countExtra(3, 0.05F, 1), InSquarePlacement.spread(), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, SWAMP_TREES, Feature.RANDOM_SELECTOR, makeRandom(willowLarge, List.of(\n\t\t\t\tmakeWeighted(0.2F, willowSmall), \n\t\t\t\tmakeWeighted(0.35F, willowLarge)\n\t\t\t)));",
+      "proposed_ecology": "wetland",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_MEADOW_TREES",
+      "biome_whitelist": [
+        "minecraft:meadow"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_MEADOW"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.MEADOW_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.MEADOW_TREE",
+      "source_placement_registration": "PlacementUtils.register(ctx, MEADOW_TREES, features.getOrThrow(PresetConfiguredFeatures.MEADOW_TREE), RarityFilter.onAverageOnceEvery(30), InSquarePlacement.spread(), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, MEADOW_TREE, RTFFeatures.TEMPLATE, makeTree(PresetTemplatePaths.OAK_SMALL, beeNest(1.0F), 3));",
+      "proposed_ecology": "open",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_FIR_TREES",
+      "biome_whitelist": [
+        "minecraft:grove",
+        "minecraft:windswept_forest"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_GROVE",
+        "VegetationPlacements.TREES_WINDSWEPT_FOREST"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.FIR_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.FIR_TREES",
+      "source_placement_registration": "PlacementUtils.register(ctx, FIR_TREES, features.getOrThrow(PresetConfiguredFeatures.FIR_TREES), poisson(trees, 4.5F, 0.25F, 0.3F, 300, 0.5F), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, FIR_TREES, RTFFeatures.CHANCE, makeChance(\n\t\t\t\tmakeChanceEntry(spruceSmall, 0.1F, RTFChanceModifiers.elevation(0.55F, 0.2F)),\n\t\t\t\tmakeChanceEntry(spruceLarge, 0.25F, RTFChanceModifiers.elevation(0.3F, 0.0F))\n\t\t\t));",
+      "proposed_ecology": "boreal",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_WINDSWEPT_HILLS_FIR_TREES",
+      "biome_whitelist": [
+        "minecraft:windswept_hills",
+        "minecraft:windswept_gravelly_hills"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_WINDSWEPT_HILLS"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.WINDSWEPT_HILLS_FIR_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.FIR_TREES",
+      "source_placement_registration": "PlacementUtils.register(ctx, WINDSWEPT_HILLS_FIR_TREES, features.getOrThrow(PresetConfiguredFeatures.FIR_TREES), RarityFilter.onAverageOnceEvery(30), InSquarePlacement.spread(), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, FIR_TREES, RTFFeatures.CHANCE, makeChance(\n\t\t\t\tmakeChanceEntry(spruceSmall, 0.1F, RTFChanceModifiers.elevation(0.55F, 0.2F)),\n\t\t\t\tmakeChanceEntry(spruceLarge, 0.25F, RTFChanceModifiers.elevation(0.3F, 0.0F))\n\t\t\t));",
+      "proposed_ecology": "alpine",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_PINE_TREES",
+      "biome_whitelist": [
+        "minecraft:taiga",
+        "minecraft:old_growth_spruce_taiga"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_TAIGA",
+        "VegetationPlacements.TREES_OLD_GROWTH_SPRUCE_TAIGA"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.PINE_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.PINE",
+      "source_placement_registration": "PlacementUtils.register(ctx, PINE_TREES, features.getOrThrow(PresetConfiguredFeatures.PINE), poisson(trees, 5, 0.25F, 0.25F, 250, 0.5F), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, PINE, RTFFeatures.TEMPLATE, makeTree(PresetTemplatePaths.PINE));",
+      "proposed_ecology": "boreal",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_SPRUCE_TREES",
+      "biome_whitelist": [
+        "minecraft:snowy_taiga"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_TAIGA"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.SPRUCE_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.PINE",
+      "source_placement_registration": "PlacementUtils.register(ctx, SPRUCE_TREES, features.getOrThrow(PresetConfiguredFeatures.PINE), poisson(trees, 5, 0.3F, 0.25F, 250, 0.5F), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, PINE, RTFFeatures.TEMPLATE, makeTree(PresetTemplatePaths.PINE));",
+      "proposed_ecology": "boreal",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_SPRUCE_TUNDRA_TREES",
+      "biome_whitelist": [
+        "minecraft:snowy_plains"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_SNOWY"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.SPRUCE_TUNDRA_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.PINE",
+      "source_placement_registration": "PlacementUtils.register(ctx, SPRUCE_TUNDRA_TREES, features.getOrThrow(PresetConfiguredFeatures.PINE), RarityFilter.onAverageOnceEvery(20), InSquarePlacement.spread(), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, PINE, RTFFeatures.TEMPLATE, makeTree(PresetTemplatePaths.PINE));",
+      "proposed_ecology": "alpine",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_REDWOOD_TREES",
+      "biome_whitelist": [
+        "minecraft:old_growth_pine_taiga"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_OLD_GROWTH_PINE_TAIGA"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.REDWOOD_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.REDWOOD_TREES",
+      "source_placement_registration": "PlacementUtils.register(ctx, REDWOOD_TREES, features.getOrThrow(PresetConfiguredFeatures.REDWOOD_TREES), poisson(trees, 5, 0.3F, 0.25F, 250, 0.5F), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, REDWOOD_TREES, RTFFeatures.CHANCE, makeChance(\n\t\t\t\tmakeChanceEntry(redwoodHuge, 0.4F, RTFChanceModifiers.elevation(0.15F, 0.0F), RTFChanceModifiers.biomeEdge(0.1F, 0.3F)),\n\t\t\t\tmakeChanceEntry(redwoodLarge, 0.2F, RTFChanceModifiers.elevation(0.25F, 0.0F), RTFChanceModifiers.biomeEdge(0.05F, 0.25F)),\n\t\t\t\tmakeChanceEntry(spruceLarge, 0.4F, RTFChanceModifiers.elevation(0.35F, 0.15F)),\n\t\t\t\tmakeChanceEntry(spruceSmall, 0.2F, RTFChanceModifiers.elevation(0.5F, 0.2F))\n\t\t\t));",
+      "proposed_ecology": "boreal",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_JUNGLE_TREES",
+      "biome_whitelist": [
+        "minecraft:jungle",
+        "minecraft:bamboo_jungle"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_JUNGLE"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.JUNGLE_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.JUNGLE_TREES",
+      "source_placement_registration": "PlacementUtils.register(ctx, JUNGLE_TREES, features.getOrThrow(PresetConfiguredFeatures.JUNGLE_TREES), poisson(trees, 5, 0.4F, 0.2F, 400, 0.5F), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, JUNGLE_TREES, Feature.RANDOM_SELECTOR, makeRandom(jungleSmall, List.of(\n\t\t\t\tmakeWeighted(0.2F, jungleSmall), \n\t\t\t\tmakeWeighted(0.3F, jungleLarge),\n\t\t\t\tmakeWeighted(0.4F, jungleHuge),\n\t\t\t\tmakeWeighted(0.5F, jungleBush)\n\t\t\t)));",
+      "proposed_ecology": "tropical",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_JUNGLE_TREES",
+      "biome_whitelist": [
+        "minecraft:jungle",
+        "minecraft:bamboo_jungle"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.BAMBOO_VEGETATION"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.BAMBOO_JUNGLE_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.JUNGLE_TREES",
+      "source_placement_registration": "PlacementUtils.register(ctx, BAMBOO_JUNGLE_TREES, features.getOrThrow(PresetConfiguredFeatures.JUNGLE_TREES), poisson(trees, 8, 0.4F, 0.2F, 400, 0.5F), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, JUNGLE_TREES, Feature.RANDOM_SELECTOR, makeRandom(jungleSmall, List.of(\n\t\t\t\tmakeWeighted(0.2F, jungleSmall), \n\t\t\t\tmakeWeighted(0.3F, jungleLarge),\n\t\t\t\tmakeWeighted(0.4F, jungleHuge),\n\t\t\t\tmakeWeighted(0.5F, jungleBush)\n\t\t\t)));",
+      "proposed_ecology": "tropical",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_JUNGLE_EDGE_TREES",
+      "biome_whitelist": [
+        "minecraft:sparse_jungle"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_SPARSE_JUNGLE"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.JUNGLE_EDGE_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.JUNGLE_EDGE_TREES",
+      "source_placement_registration": "PlacementUtils.register(ctx, JUNGLE_EDGE_TREES, features.getOrThrow(PresetConfiguredFeatures.JUNGLE_EDGE_TREES), poisson(trees, 8, 0.35F, 0.25F, 350, 0.5F), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, JUNGLE_EDGE_TREES, Feature.RANDOM_SELECTOR, makeRandom(jungleSmall, List.of(\n\t\t\t\tmakeWeighted(0.2F, jungleSmall), \n\t\t\t\tmakeWeighted(0.3F, jungleLarge),\n\t\t\t\tmakeWeighted(0.4F, jungleBush)\n\t\t\t)));",
+      "proposed_ecology": "tropical",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_WOODED_BADLANDS_TREES",
+      "biome_whitelist": [
+        "minecraft:wooded_badlands"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_BADLANDS"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.WOODED_BADLANDS_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.WOODED_BADLANDS_TREES",
+      "source_placement_registration": "PlacementUtils.register(ctx, WOODED_BADLANDS_TREES, features.getOrThrow(PresetConfiguredFeatures.WOODED_BADLANDS_TREES), poisson(trees, 5, 0.2F, 0.25F, 150, 0.5F), ground, BiomeFilter.biome());",
+      "source_configured_registration": "FeatureUtils.register(ctx, WOODED_BADLANDS_TREES, Feature.RANDOM_SELECTOR, makeRandom(oakSmall, List.of(\n\t\t\t\tmakeWeighted(0.3F, oakSmall), \n\t\t\t\tmakeWeighted(0.2F, acaciaBush)\n\t\t\t)));",
+      "proposed_ecology": "dry",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_RIVER_TREES",
+      "biome_whitelist": [
+        "minecraft:river"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_WATER"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.RIVER_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.PLAINS_TREES",
+      "source_placement_registration": "PlacementUtils.register(ctx, RIVER_TREES, features.getOrThrow(PresetConfiguredFeatures.PLAINS_TREES), VegetationPlacements.treePlacement(PlacementUtils.countExtra(0, 0.1F, 1)));",
+      "source_configured_registration": "FeatureUtils.register(ctx, PLAINS_TREES, Feature.RANDOM_SELECTOR, makeRandom(oakForestBees005, List.of(\n\t\t\t\tmakeWeighted(0.2F, oakForestBees005), \n\t\t\t\tmakeWeighted(0.3F, oakLargeBees005)\n\t\t\t)));",
+      "proposed_ecology": "wetland",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    },
+    {
+      "modifier_constant": "REPLACE_FROZEN_RIVER_TREES",
+      "biome_whitelist": [
+        "minecraft:frozen_river"
+      ],
+      "original_placed_feature_constants": [
+        "VegetationPlacements.TREES_WATER"
+      ],
+      "rtf_placed_feature_constant": "PresetPlacedFeatures.FROZEN_RIVER_TREES",
+      "rtf_configured_feature_constant": "PresetConfiguredFeatures.PINE",
+      "source_placement_registration": "PlacementUtils.register(ctx, FROZEN_RIVER_TREES, features.getOrThrow(PresetConfiguredFeatures.PINE), VegetationPlacements.treePlacement(PlacementUtils.countExtra(0, 0.1F, 1)));",
+      "source_configured_registration": "FeatureUtils.register(ctx, PINE, RTFFeatures.TEMPLATE, makeTree(PresetTemplatePaths.PINE));",
+      "proposed_ecology": "boreal",
+      "rule": "modify existing selected tree pool only; retain root placement and all original selector/decorator semantics. Whitelist is modifier scope, not proof original root exists in each biome."
+    }
+  ],
+  "nativeObjects": [
+    {
+      "biomes": [
+        "minecraft:flower_forest"
+      ],
+      "action": "replace",
+      "original": "VegetationPlacements.FLOWER_FLOWER_FOREST",
+      "rtf": "FLOWER_FOREST_FLOWERS",
+      "source_placement_registration": "PlacementUtils.register(ctx, FLOWER_FOREST_FLOWERS, features.getOrThrow(VegetationFeatures.FLOWER_FLOWER_FOREST), CountPlacement.of(17), RarityFilter.onAverageOnceEvery(8), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());",
+      "source_configured_registration": null,
+      "rule": "preserve existing native/RTF attempts and branch probabilities; don't add duplicate flora"
+    },
+    {
+      "biomes": [
+        "minecraft:forest",
+        "minecraft:dark_forest"
+      ],
+      "action": "prepend",
+      "rtf": "FOREST_GRASS",
+      "source_placement_registration": "PlacementUtils.register(ctx, FOREST_GRASS, features.getOrThrow(PresetConfiguredFeatures.FOREST_GRASS), worldSurfaceSquaredWithCount(7));",
+      "source_configured_registration": "FeatureUtils.register(ctx, FOREST_GRASS, Feature.RANDOM_SELECTOR, makeRandom(\n\t\t\t\tmakeInlined(Feature.RANDOM_PATCH, makePatch(Blocks.SHORT_GRASS, 48)),\n\t\t\t\tList.of(\n\t\t\t\t\tmakeWeighted(0.5F, makeInlined(Feature.RANDOM_PATCH, makePatch(Blocks.SHORT_GRASS, 56))),\n\t\t\t\t\tmakeWeighted(0.4F, makeInlined(Feature.RANDOM_PATCH, makePatch(Blocks.TALL_GRASS, 56))),\n\t\t\t\t\tmakeWeighted(0.2F, makeInlined(Feature.RANDOM_PATCH, makePatch(Blocks.LARGE_FERN, 48))),\n\t\t\t\t\tmakeWeighted(0.2F, makeInlined(Feature.RANDOM_PATCH, makePatch(Blocks.FERN, 24)))\n\t\t\t\t)\n\t\t\t));",
+      "rule": "preserve existing native/RTF attempts and branch probabilities; don't add duplicate flora"
+    },
+    {
+      "biomes": [
+        "minecraft:birch_forest",
+        "minecraft:old_growth_birch_forest"
+      ],
+      "action": "prepend",
+      "rtf": "BIRCH_FOREST_GRASS",
+      "source_placement_registration": "PlacementUtils.register(ctx, BIRCH_FOREST_GRASS, features.getOrThrow(PresetConfiguredFeatures.BIRCH_FOREST_GRASS), worldSurfaceSquaredWithCount(5));",
+      "source_configured_registration": "FeatureUtils.register(ctx, BIRCH_FOREST_GRASS, Feature.RANDOM_SELECTOR, makeRandom(\n\t\t\t\tmakeInlined(Feature.RANDOM_PATCH, makePatch(Blocks.SHORT_GRASS, 48)),\n\t\t\t\tList.of(\n\t\t\t\t\tmakeWeighted(0.5F, makeInlined(Feature.RANDOM_PATCH, makePatch(Blocks.SHORT_GRASS, 56))),\n\t\t\t\t\tmakeWeighted(0.25F, makeInlined(Feature.RANDOM_PATCH, makePatch(Blocks.TALL_GRASS, 56))),\n\t\t\t\t\tmakeWeighted(0.1F, makeInlined(Feature.RANDOM_PATCH, makePatch(Blocks.LILAC, 64))),\n\t\t\t\t\tmakeWeighted(0.1F, makeInlined(Feature.RANDOM_PATCH, makePatch(Blocks.LARGE_FERN, 48))),\n\t\t\t\t\tmakeWeighted(0.1F, makeInlined(Feature.RANDOM_PATCH, makePatch(Blocks.FERN, 24))),\n\t\t\t\t\tmakeWeighted(0.05F, makeInlined(Feature.RANDOM_PATCH, makePatch(Blocks.PEONY, 32)))\n\t\t\t\t)\n\t\t\t));",
+      "rule": "preserve existing native/RTF attempts and branch probabilities; don't add duplicate flora"
+    }
+  ],
+  "notes": [
+    "Exact Java constants and registration excerpts from pinned receiving repo, not inferred registry IDs.",
+    "Feature replacement only if original holder exists. Runtime effective graph and actual template palette still required.",
+    "RTF snow and swamp-surface decorators have separate generation steps; preserve them."
+  ]
+}

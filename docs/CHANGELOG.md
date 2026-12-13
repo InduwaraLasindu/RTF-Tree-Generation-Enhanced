@@ -40,3 +40,5 @@
 
 ## Developer handover
 Prior run 49125598637 passed. Inspected receiving source f724ac574c2d192dbb3cfb601f20b083ba9f0f91 (MC 1.21.1, RTF 0.0.37): template paste/anchor/cache, native replacement and density, loader ordering, saplings and vegetation test. Added five guides, 86 explicit log design rules, ecological/object policy, per-profile/biome/terminal generator, CSV/Markdown, gaps and tests. Pages handover generated with each catalogue build. No runtime-approved tree, no receiving-repo change; new CI pending.
+
+- Added exact existing vanilla RTF replacement-route ledger (20 route groups, 3 native flora routes) at pinned receiving commit; original placement and configured registration snippets retained. Extended source audit with ordered native vegetation root inventory for all scanned source biome definitions. All unknown/unresolved entries remain native.
