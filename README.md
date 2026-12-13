@@ -1,2 +1,23 @@
-# RTF-Tree-Generation-Enhanced
-An overhauled tree generation addon for RTF Enhanced
+# RTF Tree Generation Enhanced
+
+Independent tree and forest world-generation add-on for [Reterraforged Enhanced](https://github.com/InduwaraLasindu/reterraforged-enhanced). **Development prototype, not an installable Minecraft mod yet.**
+
+Goal: replace every supported vanilla/modded world-generated tree with at least 200 distinct, high-quality variants per natural tree family, preserving species identity and biome ecology. Real forests determine density and placement; detailed Minecraft reference builds determine aesthetic quality.
+
+## Start here
+- [Mod and material inventory](docs/MOD_INVENTORY.md) and [machine-readable catalogue](catalog/inventory.json)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Development plan](docs/DEVELOPMENT_PLAN.md)
+- [Engineering log](docs/CHANGELOG.md)
+- [Agent handoff](AGENTS.md)
+
+## Preview
+A static voxel viewer is built by CI. Download the tree-catalogue-3d artifact from [Actions](../../actions), extract it, and serve its directory with python -m http.server 8000, then open http://localhost:8000. After Pages is enabled and main deployment succeeds, the public viewer will be at https://induwaralasindu.github.io/RTF-Tree-Generation-Enhanced/ (not yet verified live). Choose mod, material profile, morphology, growth stage and variant; rotate, zoom, toggle foliage.
+
+## Develop locally
+Python 3.12, no third-party packages needed:
+    python -m unittest discover -s tests -v
+    python build_library.py --out site
+    python -m http.server 8000 --directory site
+
+Generated geometry is not committed. The catalogue holds semantic voxel roles; material previews use source-inventoried candidate IDs, not validated runtime replacements. Current status: inventory and geometry/viewer source implementation; runtime add-on, mod registry validation, complete tree feature replacement, forest ecology and game playtests remain pending. Do not install as a finished mod.

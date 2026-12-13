@@ -1,0 +1,30 @@
+"use strict";
+const $=id=>document.getElementById(id),canvas=$("view"),ctx=canvas.getContext("2d");
+let catalog,model,angle=.72,elevation=.28,request=0,drag=null;
+const controls=["mod","profile","shape","tier","variant"].map($);
+function options(el,items){el.replaceChildren(...items.map(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;return o;}));}
+function profile(){return catalog.profiles.find(p=>p.id===$("profile").value);}
+function mods(){options($("mod"),[...new Set(catalog.profiles.map(p=>p.namespace))].map(x=>[x,x]));profiles();}
+function profiles(){options($("profile"),catalog.profiles.filter(p=>p.namespace===$("mod").value&&catalog.shapes[p.shape]).map(p=>[p.id,p.log.split(":")[1]+" / "+(p.leaf?.split(":")[1]||"unresolved")]));const p=profile();if(p)$("shape").value=p.shape;tiers();}
+function tiers(){let rows=catalog.shapes[$("shape").value]||[];options($("tier"),[["all","All growth stages"],...[...new Set(rows.map(r=>r.tier))].map(t=>[t,t.replaceAll("_"," ")])]);variants();}
+function variants(){let rows=catalog.shapes[$("shape").value].filter(r=>$("tier").value==="all"||r.tier===$("tier").value);options($("variant"),rows.map(r=>[r.index,String(r.index+1).padStart(3,"0")+" · "+r.tier.replaceAll("_"," ")]));load();}
+async function load(){let id=++request,row=catalog.shapes[$("shape").value].find(r=>r.index===Number($("variant").value));if(!row)return;try{const res=await fetch(row.path);if(!res.ok)throw Error(res.status);const data=await res.json();if(id!==request)return;model=data;const p=profile();$("status").textContent=p?.status||"geometry only";$("stats").textContent=row.dimensions.join(" × ")+" blocks · "+row.blocks.toLocaleString()+" voxels · "+row.tier;draw();}catch(e){$("status").textContent="Unable to load variant: "+e.message;}}
+function cycle(delta){let s=$("variant");s.selectedIndex=(s.selectedIndex+delta+s.options.length)%s.options.length;load();}
+function palette(p){let log=[120,78,43],leaf=[72,125,55],n=(p?.log||"").toLowerCase(),l=(p?.leaf||"").toLowerCase();
+ if(/birch|aspen/.test(n))log=[181,170,145];if(/spruce|fir|redwood|dark_oak|ebony|blackwood/.test(n))log=[83,58,42];if(/acacia|palm/.test(n))log=[132,120,101];if(/cherry|sakura|jacaranda/.test(n))log=[111,74,64];if(/cherry|sakura|pink|flowering_azalea/.test(l))leaf=[209,125,159];else if(/red_|orange_|yellow_|golden/.test(l))leaf=/red_/.test(l)?[174,71,45]:/orange_/.test(l)?[202,120,37]:[196,172,54];else if(/blue_|indigo/.test(l))leaf=[78,116,168];else if(/spruce|fir|pine/.test(l))leaf=[44,99,70];return{log,leaf};}
+const dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+const faces=[[[1,0,0],[1,1,0],[1,1,1],[1,0,1]],[[0,0,1],[0,1,1],[0,1,0],[0,0,0]],[[0,1,0],[0,1,1],[1,1,1],[1,1,0]],[[0,0,1],[0,0,0],[1,0,0],[1,0,1]],[[1,0,1],[1,1,1],[0,1,1],[0,0,1]],[[0,0,0],[0,1,0],[1,1,0],[1,0,0]]];
+function draw(){if(!model)return;const W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return;let d=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
+ const p=profile(),col=palette(p),vox=[],occupied=new Set(),show=$("leaves").checked&&p?.leaf!==null;const v=model.voxels;
+ for(let i=0;i<v.length;i+=5){let q=v.slice(i,i+4);if(q[3]===3&&!show)continue;vox.push(q);occupied.add(q.slice(0,3).join(","));}
+ if($("snow").checked){for(const [x,y,z] of [...vox])if(!occupied.has([x,y+1,z].join(","))){occupied.add([x,y+1,z].join(","));vox.push([x,y+1,z,4]);}}
+ const bounds=model.dimensions,scale=Math.min(W/(Math.max(bounds[0],bounds[2])*1.45+5),H/(bounds[1]*1.15+8))*Number($("zoom").value);
+ const c=Math.cos(angle),s=Math.sin(angle),ce=Math.cos(elevation),se=Math.sin(elevation),cy=bounds[1]/2;
+ function project(x,y,z){return[W/2+(x*c-z*s)*scale,H*.50+(-(y-cy)*ce+(x*s+z*c)*se)*scale,(x*s+z*c)*ce+(y-cy)*se];}
+ let polys=[];for(const [x,y,z,role] of vox){let hash=((x*73856093^y*19349663^z*83492791)>>>0)%17-8;for(let i=0;i<6;i++){const [dx,dy,dz]=dirs[i];if(occupied.has([x+dx,y+dy,z+dz].join(",")))continue;const normal=dx*s*ce+dy*se+dz*c*ce;if(normal<=0)continue;const corners=faces[i].map(([a,b,c])=>project(x+a,y+b,z+c));let rgb=role===4?[225,235,242]:role===3?col.leaf:col.log;const shade=i===2?1.1:i===0||i===1?.82:.94;polys.push({corners,depth:corners.reduce((a,v)=>a+v[2],0)/4,color:"rgb("+rgb.map(v=>Math.max(0,Math.min(255,Math.round(v*shade+hash)))).join(",")+")"});}}
+ polys.sort((a,b)=>a.depth-b.depth);for(const f of polys){ctx.beginPath();f.corners.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=f.color;ctx.fill();ctx.strokeStyle=f.color;ctx.lineWidth=.5;ctx.stroke();}
+}
+$("mod").onchange=profiles;$("profile").onchange=()=>{$("shape").value=profile().shape;tiers();};$("shape").onchange=tiers;$("tier").onchange=variants;$("variant").onchange=load;$("prev").onclick=()=>cycle(-1);$("next").onclick=()=>cycle(1);$("random").onclick=()=>{let s=$("variant");s.selectedIndex=Math.floor(Math.random()*s.options.length);load();};for(const id of ["leaves","snow","zoom"])$(id).oninput=draw;
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);};canvas.onpointermove=e=>{if(!drag)return;angle+=(e.clientX-drag[0])*.012;elevation=Math.max(.08,Math.min(1.15,elevation+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];draw();};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;canvas.onkeydown=e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){e.preventDefault();angle+=(e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0)*.15;elevation=Math.max(.08,Math.min(1.15,elevation+(e.key==="ArrowDown"?1:e.key==="ArrowUp"?-1:0)*.1));draw();}};
+new ResizeObserver(draw).observe(canvas);
+(async()=>{try{let res=await fetch("catalog.json");if(!res.ok)throw Error(res.status);catalog=await res.json();options($("shape"),Object.keys(catalog.shapes).map(x=>[x,x]));mods();}catch(e){$("status").textContent="Catalogue unavailable. Build the site with python build_library.py, then serve it over HTTP. "+e.message;}})();
