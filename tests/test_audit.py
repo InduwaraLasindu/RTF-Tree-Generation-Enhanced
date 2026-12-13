@@ -1,5 +1,8 @@
 import unittest
-from catalog.audit_features import audit
+from catalog.audit_features import audit, parse_resource, load
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
 class AuditTests(unittest.TestCase):
     def test_selector_keeps_tree_and_flower_distinct(self):
         db={"biome":{"demo:forest":{"features":[["demo:root"]]}},
@@ -12,6 +15,20 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(r["terminals"][0]["biomes"],["demo:forest"])
         self.assertEqual(len(r["terminals"][0]["materials"]),2)
         self.assertEqual(r["unresolved"],[])
+    def test_comment_normalization_is_source_only(self):
+        raw=b'{\n// source-only comment\n"value": "https://example.org"\n}'
+        self.assertEqual(parse_resource(raw,True),({'value':'https://example.org'},True))
+        with self.assertRaises(json.JSONDecodeError):parse_resource(raw,False)
+    def test_optional_overlay_is_separate(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            a=root/'data/demo/worldgen/configured_feature/a.json'
+            b=root/'resourcepacks/optional/data/demo/worldgen/configured_feature/a.json'
+            for path,typ in [(a,'minecraft:tree'),(b,'minecraft:flower')]:
+                path.parent.mkdir(parents=True);path.write_text(json.dumps({'type':typ}))
+            db,_,conflicts,errors,notes=load([root])
+            self.assertEqual(db['configured_feature']['demo:a']['type'],'minecraft:tree')
+            self.assertFalse(conflicts or errors);self.assertEqual(len(notes),1)
     def test_cycles_are_reported(self):
         db={"biome":{"demo:forest":{"features":[["demo:a"]]}},
         "placed_feature":{"demo:a":{"feature":"demo:a"}},

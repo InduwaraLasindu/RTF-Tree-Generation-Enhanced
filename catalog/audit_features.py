@@ -14,8 +14,19 @@ TREE_WORD=re.compile(r"(?:^|[_/])(?:tree|trees|log|logs|snag|trunk)(?:$|[_/])")
 MATERIAL=re.compile(r"(?::|^)[a-z0-9_/]+_(?:log|wood|leaves|roots|stem|hyphae)$")
 def qualify(id):return id if ":" in id else "minecraft:"+id
 
+def parse_resource(raw, source_directory):
+    # Nature's Spirit source includes whole-line // comments. Keep original byte hash;
+    # never relax strict JAR parsing or remove comments within quoted strings.
+    try:return json.loads(raw),False
+    except json.JSONDecodeError:
+        if not source_directory:raise
+        text=raw.decode('utf-8-sig')
+        cleaned='\n'.join('' if line.lstrip().startswith('//') else line for line in text.splitlines())
+        if cleaned==text:raise
+        return json.loads(cleaned),True
+
 def load(paths):
-    db={k:{} for k in KINDS};sources={k:{} for k in KINDS};conflicts=[];errors=[]
+    db={k:{} for k in KINDS};sources={k:{} for k in KINDS};conflicts=[];errors=[];notes=[]
     for root in paths:
         if root.is_dir():
             entries=((p.relative_to(root).as_posix(),p.read_bytes()) for p in sorted(root.rglob("*.json")) if RESOURCE.search(p.relative_to(root).as_posix()))
@@ -24,14 +35,19 @@ def load(paths):
                 entries=[(p,z.read(p)) for p in sorted(z.namelist()) if RESOURCE.search(p)]
         for path,raw in entries:
             ns,kind,name=RESOURCE.search(path).groups();id=ns+":"+name
-            try:obj=json.loads(raw)
+            # Embedded optional resourcepacks are separate overlays, not simultaneously active.
+            # To audit one, pass its root explicitly as an input instead of the enclosing mod.
+            if 'resourcepacks' in Path(path).parts:
+                notes.append({'path':str(root)+':'+path,'reason':'optional resourcepack excluded from base audit'});continue
+            try:obj,normalized=parse_resource(raw,root.is_dir())
             except Exception as e:errors.append({"path":str(root)+":"+path,"error":str(e)});continue
             source={"path":str(root)+":"+path,"sha256":hashlib.sha256(raw).hexdigest()}
+            if normalized:notes.append({'path':source['path'],'reason':'source-only whole-line JSON comments normalized; runtime resource must be verified'})
             if id in db[kind] and db[kind][id]!=obj:
                 conflicts.append({"kind":kind,"id":id,"first":sources[kind][id],"other":source})
                 continue # do not guess pack precedence
             db[kind][id]=obj;sources[kind][id]=source
-    return db,sources,conflicts,errors
+    return db,sources,conflicts,errors,notes
 
 def states(obj,path="$"):
     result=[]
@@ -113,8 +129,10 @@ def audit(db,sources):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("inputs",nargs="+",type=Path);p.add_argument("--out",required=True,type=Path);a=p.parse_args()
-    db,sources,conflicts,errors=load(a.inputs);report=audit(db,sources);report.update({"conflicts":conflicts,"parse_errors":errors,"status":"source audit; validate runtime registries"})
+    db,sources,conflicts,errors,notes=load(a.inputs);report=audit(db,sources);report.update({"conflicts":conflicts,"parse_errors":errors,"source_notes":notes,"status":"source audit; validate runtime registries"})
     a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({"counts":report["counts"],"candidates":len(report["terminals"]),"assignments":len(report["assignments"]),"unresolved":len(report["unresolved"]),"conflicts":len(conflicts),"parse_errors":len(errors)},indent=2))
-    if errors:raise SystemExit("Resource parsing failed; inspect report")
+    if errors:
+        for e in errors:print(json.dumps(e),flush=True)
+        raise SystemExit("Resource parsing failed; inspect report")
 if __name__=="__main__":main()
