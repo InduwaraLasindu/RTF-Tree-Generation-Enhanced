@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "oak",
+    "name": "Old-growth oak",
+    "tag": "TEMPERATE",
+    "profile": "minecraft:oak_log/oak_leaves",
+    "shape": "round",
+    "index": 167,
+    "style": "natural"
+  },
+  {
+    "slug": "cherry",
+    "name": "Cherry blossom",
+    "tag": "FLOWERING",
+    "profile": "minecraft:cherry_log/cherry_leaves",
+    "shape": "blossom",
+    "index": 173,
+    "style": "natural"
+  },
+  {
+    "slug": "spruce",
+    "name": "Frosted spruce",
+    "tag": "BOREAL",
+    "profile": "minecraft:spruce_log/spruce_leaves",
+    "shape": "conifer",
+    "index": 174,
+    "style": "frost"
+  },
+  {
+    "slug": "willow",
+    "name": "Weeping willow",
+    "tag": "WETLAND",
+    "profile": "biomesoplenty:willow_log/willow_leaves",
+    "shape": "willow",
+    "index": 179,
+    "style": "lush"
+  },
+  {
+    "slug": "jungle",
+    "name": "Tropical giant",
+    "tag": "TROPICAL",
+    "profile": "minecraft:jungle_log/jungle_leaves",
+    "shape": "tropical",
+    "index": 176,
+    "style": "builder"
+  },
+  {
+    "slug": "maple",
+    "name": "Autumn maple",
+    "tag": "SEASONAL",
+    "profile": "biomesoplenty:maple_log/orange_maple_leaves",
+    "shape": "round",
+    "index": 178,
+    "style": "natural"
+  }
+]

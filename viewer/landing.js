@@ -1,0 +1,1 @@
+for(const a of document.querySelectorAll("[data-tree]"))a.addEventListener("click",()=>requestAnimationFrame(()=>document.getElementById("explore").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})));

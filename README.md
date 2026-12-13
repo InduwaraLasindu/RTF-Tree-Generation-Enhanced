@@ -1,29 +1,81 @@
+<div align="center">
+
+<a href="https://induwaralasindu.github.io/RTF-Tree-Generation-Enhanced/"><img src="https://induwaralasindu.github.io/RTF-Tree-Generation-Enhanced/media/hero.png" alt="Forests, reimagined — actual generated tree renders" width="100%"></a>
+
 # RTF Tree Generation Enhanced
 
-Independent tree and forest world-generation add-on for [Reterraforged Enhanced](https://github.com/InduwaraLasindu/reterraforged-enhanced). **Development prototype, not an installable Minecraft mod yet.**
+**A procedural tree library and forest-generation research project for Reterraforged Enhanced.**
 
-Goal: replace every supported vanilla/modded world-generated tree with at least 200 distinct, high-quality variants per natural tree family, preserving species identity and biome ecology. Real forests determine density and placement; detailed Minecraft reference builds determine aesthetic quality.
+[![Tree Explorer](https://img.shields.io/badge/3D_TREE_EXPLORER-OPEN-8fbb70?style=for-the-badge)](https://induwaralasindu.github.io/RTF-Tree-Generation-Enhanced/)
+[![Developer handover](https://img.shields.io/badge/DEVELOPER_HANDOVER-READ-36543b?style=for-the-badge)](docs/handoff/START_HERE.md)
+[![Catalogue CI](https://github.com/InduwaraLasindu/RTF-Tree-Generation-Enhanced/actions/workflows/catalogue.yml/badge.svg)](https://github.com/InduwaraLasindu/RTF-Tree-Generation-Enhanced/actions/workflows/catalogue.yml)
 
-## Start here
-- [Mod and material inventory](docs/MOD_INVENTORY.md) and [machine-readable catalogue](catalog/inventory.json)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Development plan](docs/DEVELOPMENT_PLAN.md)
-- [Engineering log](docs/CHANGELOG.md)
-- [Agent handoff](AGENTS.md)
+2,600 base geometries · 13 morphologies · 86 inventoried log types · 6 decoration styles
 
-## Preview
-A static voxel viewer is built by CI. Download the tree-catalogue-3d artifact from [Actions](../../actions), extract it, and serve its directory with python -m http.server 8000, then open http://localhost:8000. The public viewer is deployed at https://induwaralasindu.github.io/RTF-Tree-Generation-Enhanced/ (first successful deployment: run 49121868820). Choose mod, material profile, morphology, growth stage and variant; rotate, zoom, toggle foliage, or press Random Tree to sample across the entire catalogue. The WebGL2 viewer draws textured cubes using the actual generated voxels, with depth buffering, oriented bark/end grain and cutout leaf textures. Original pixel-art textures are included; import your own Minecraft client JAR, mod JARs or resource-pack ZIP/extracted folder for matching source textures (processed locally, never uploaded). Custom model/tint mapping is not yet complete. The explorer includes search, saved selections on this device, shareable tree links, PNG snapshots, semantic voxel JSON export, touch zoom and source evidence.
+</div>
 
-## Develop locally
-Python 3.12, no third-party packages needed:
-    python -m unittest discover -s tests -v
-    python build_library.py --out site
-    python -m http.server 8000 --directory site
+> **Development status:** working library and viewer prototypes, not an installable Minecraft mod. Runtime replacement, species-specific artistic refinement, biome approvals and in-game testing remain required.
 
-Generated geometry is not committed. The catalogue holds semantic voxel roles; material previews use source-inventoried candidate IDs, not validated runtime replacements. Current status: inventory and geometry/viewer source implementation; runtime add-on, mod registry validation, complete tree feature replacement, forest ecology and game playtests remain pending. Do not install as a finished mod.
+## The collection
 
-### Source biome evidence
-The catalogue workflow runs the pinned feature-graph audit before generating the website. The viewer includes observed source log/foliage provider combinations and filters by source biome, reports unpaired foliage, and distinguishes mixed-provider previews from verified replacements. To reproduce locally, run the auditor against the pinned source roots or installed jars and pass `--audit audit/feature-graph.json` to `build_library.py`. The published inventory and audit remain incomplete until a runtime registry dump is supplied.
+<a href="https://induwaralasindu.github.io/RTF-Tree-Generation-Enhanced/#featured"><img src="https://induwaralasindu.github.io/RTF-Tree-Generation-Enhanced/media/gallery.png" alt="Six actual generated tree models: oak, cherry, spruce, willow, jungle and maple" width="100%"></a>
+
+Real generated block geometry rendered by the explorer's WebGL renderer, **not Minecraft gameplay screenshots**. Original preview textures are used; import your own Minecraft or mod JAR textures in the viewer.
+
+## Explore in 3D
+
+Visit the [Tree Explorer](https://induwaralasindu.github.io/RTF-Tree-Generation-Enhanced/) to select a mod, material, biome evidence, morphology, growth stage and variant. Rotate, zoom, isolate foliage and accents, change decoration styles, save favorites, share direct tree links, export voxel JSON and capture PNGs. Random Tree samples the entire catalogue. GitHub Actions regenerates both the showcase and website from actual geometry.
+
+## Design principles
+
+| Tree library | Forest ecosystem | Runtime integration |
+| :-- | :-- | :-- |
+| 200 distinct base geometries per morphology | Native climate, soil and water | Replace, don't duplicate existing trees |
+| Branching, roots, foliage and bark variation | Mixed ages, gaps, native understory | Preserve selectors and placement |
+| Vines, moss, frost, uncommon builder accents | Biome-specific density proposals | Registry approval and native fallback |
+
+Target: at least 200 distinct species-specific designs per supported family. Shared morphology is a foundation, not finished species-specific art. Builder rarity and budgets are proposals for runtime, not measured spawn rates.
+
+## Mod coverage
+
+| Mod | Inventory status |
+| :-- | :-- |
+| Minecraft Java 1.21.1 | Baseline |
+| Biomes O' Plenty | Source inventory and feature audit |
+| Oh The Biomes We've Gone | Source inventory and feature audit |
+| Regions Unexplored | Source inventory and feature audit |
+| Nature's Spirit | Source inventory and feature audit |
+
+[Complete mod inventory](docs/MOD_INVENTORY.md) · [Exact material IDs](catalog/inventory.json). Source-level coverage does not establish runtime compatibility.
 
 ## Developer handover
-Start with [handover guide](docs/handoff/START_HERE.md), [runtime integration](docs/handoff/RUNTIME_INTEGRATION.md), [placement and ecology](docs/handoff/PLACEMENT_AND_ECOLOGY.md), [materials and export](docs/handoff/MATERIALS_AND_EXPORT.md), [test/release checklist](docs/handoff/TEST_AND_RELEASE.md). [Worldgen policy](handoff/worldgen_policy.json) and [all log rules](handoff/log_inventory_rules.json) are checked in. Every catalogue build generates per-profile, biome and terminal review ledgers at https://induwaralasindu.github.io/RTF-Tree-Generation-Enhanced/handoff/ . All candidates blocked until runtime approval. Receiving repository unchanged.
+
+**Start with [the integration guide](docs/handoff/START_HERE.md).** The receiving [Reterraforged Enhanced](https://github.com/InduwaraLasindu/reterraforged-enhanced) team can implement an optional built-in feature or add-on.
+
+| Resource | Contents |
+| :-- | :-- |
+| [Runtime integration](docs/handoff/RUNTIME_INTEGRATION.md) | Java hooks, ownership and placement |
+| [Placement & ecology](docs/handoff/PLACEMENT_AND_ECOLOGY.md) | Biome and native vegetation rules |
+| [Materials & export](docs/handoff/MATERIALS_AND_EXPORT.md) | Semantic roles, palette compiler and NBT |
+| [Testing & release](docs/handoff/TEST_AND_RELEASE.md) | Game tests, performance and gates |
+| [All log rules](handoff/log_inventory_rules.json) | Individual log design specifications |
+| [Worldgen policy](handoff/worldgen_policy.json) | Proposed ecology parameters |
+| [Existing RTF routes](handoff/rtf_existing_routes.json) | Source-verified vanilla replacement routes |
+| [Generated ledgers](https://induwaralasindu.github.io/RTF-Tree-Generation-Enhanced/handoff/) | Per-profile, biome and feature review |
+| [AI developer instructions](AGENTS.md) | Continuation contract |
+
+## Reproduce locally
+
+Python 3.12, standard library only for geometry:
+
+```bash
+python -m unittest discover -s tests -v
+python build_library.py --out site
+python -m http.server 8000 --directory site
+```
+
+Open http://localhost:8000. For source associations, run the pinned source audit first and pass `--audit audit/feature-graph.json`. See the handover for full commands. To generate showcase media, install Playwright and Chromium as in catalogue.yml and run node tests/render_showcase.cjs. Generator-only builds do not include the generated PNGs.
+
+[Architecture](docs/ARCHITECTURE.md) · [Development plan](docs/DEVELOPMENT_PLAN.md) · [Builder techniques](docs/BUILDER_TECHNIQUES.md) · [Engineering log](docs/CHANGELOG.md)
+
+<div align="center"><sub>Built to explore better forests, one block at a time.</sub></div>
