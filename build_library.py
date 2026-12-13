@@ -65,7 +65,7 @@ def build(out, selected=None, audit=None):
     missing_leaves=sorted(known_leaves-{v['leaf'] for v in p if v['leaf']})
     shapes=selected or list(SHAPES)
     manifest={"schema":2,"geometry_version":"2.0-preview","variants_per_shape":200,"profiles":p,"unresolved_logs":u,"unpaired_leaves":missing_leaves,"manual_feature_review":manual,"shapes":{}}
-    for f in ("index.html","viewer.js","style.css"):
+    for f in ("index.html","viewer.js","style.css","selection.js","textures.js","renderer.js"):
         shutil.copyfile(ROOT/"viewer"/f,out/f)
     for shape in shapes:
         rows=[]

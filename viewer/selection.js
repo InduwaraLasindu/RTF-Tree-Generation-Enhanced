@@ -1,0 +1,12 @@
+"use strict";
+// Pure functions, also exercised by Node tests. Pick a valid profile first, then
+// a variant across ALL its growth stages, irrespective of the current UI filters.
+function randomTree(catalog, current, rng=Math.random) {
+  const profiles=catalog.profiles.filter(p=>catalog.shapes[p.shape]?.length);
+  if(!profiles.length)return null;
+  const count=profiles.reduce((sum,p)=>sum+catalog.shapes[p.shape].length,0);
+  const choices=profiles.flatMap(p=>catalog.shapes[p.shape].map(r=>({profile:p,variant:r})));
+  const pool=count>1?choices.filter(x=>x.profile.id!==current?.profile||x.variant.index!==current?.variant||x.profile.shape!==current?.shape):choices;
+  return pool[Math.min(pool.length-1,Math.floor(rng()*pool.length))]||null;
+}
+if(typeof module!=="undefined")module.exports={randomTree};

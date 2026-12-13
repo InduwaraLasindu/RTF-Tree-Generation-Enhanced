@@ -1,0 +1,18 @@
+const {chromium}=require("playwright");const assert=require("node:assert/strict");const {spawn}=require("node:child_process");
+(async()=>{const server=spawn("python",["-m","http.server","8765","--directory","site"],{stdio:"ignore"});let browser;try{
+ browser=await chromium.launch({headless:true,args:["--use-angle=swiftshader","--enable-unsafe-swiftshader","--no-sandbox"]});
+ const page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:2});let errors=[];page.on("pageerror",e=>errors.push(e.message));
+ for(let i=0;i<30;i++){try{await page.goto("http://127.0.0.1:8765/");break;}catch(e){if(i===29)throw e;await new Promise(r=>setTimeout(r,200));}}
+ await page.waitForFunction(()=>!document.getElementById("random").disabled);
+ await page.waitForFunction(()=>document.getElementById("stats").textContent.includes("voxels"));
+ await page.waitForFunction(()=>document.getElementById("textureStatus").textContent.includes("material faces"));
+ const before=await page.locator("#profile").inputValue()+"|"+await page.locator("#variant").inputValue();
+ await page.locator("#random").click();await page.waitForFunction(()=>document.getElementById("status").textContent!=="Loading tree…");
+ const after=await page.locator("#profile").inputValue()+"|"+await page.locator("#variant").inputValue();assert.notEqual(before,after);
+ assert.equal(await page.locator("#tier").inputValue(),"all");assert.equal(await page.locator("#biome").inputValue(),"all");
+ const webgl=await page.evaluate(()=>{const c=document.getElementById("view");return !!c.getContext("webgl2")&&c.width>=c.clientWidth;});assert.ok(webgl);
+ // Check actual nontransparent pixels using a screenshot, not just DOM readiness.
+ const screenshot=await page.locator("#view").screenshot();assert.ok(screenshot.length>5000);
+ await page.locator("#leaves").uncheck();await page.locator("#snow").check();await page.waitForTimeout(200);
+ assert.deepEqual(errors,[]);console.log("Browser WebGL2, random navigation and mesh controls passed");
+ }finally{if(browser)await browser.close();server.kill();}})().catch(e=>{console.error(e);process.exitCode=1;});

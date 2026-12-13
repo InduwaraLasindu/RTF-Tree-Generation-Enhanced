@@ -4,3 +4,5 @@ site/
 build/
 .gradle/
 run/
+
+node_modules/
