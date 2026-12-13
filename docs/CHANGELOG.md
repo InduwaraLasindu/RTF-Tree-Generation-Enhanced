@@ -37,3 +37,6 @@
 
 ## Builder showcase trees
 - Previous decorations build 49124116124 succeeded. Source inventories expanded with fence, gate, trapdoor, slab, stair and button IDs (796 total across vanilla and four mods). Added bounded builder details, partial-block meshes, state exports, style selection, weighted random rarity and tests. See docs/BUILDER_TECHNIQUES.md and catalog/rarity_policy.json. No worldgen runtime or measured FPS claim. New CI pending.
+
+## Developer handover
+Prior run 49125598637 passed. Inspected receiving source f724ac574c2d192dbb3cfb601f20b083ba9f0f91 (MC 1.21.1, RTF 0.0.37): template paste/anchor/cache, native replacement and density, loader ordering, saplings and vegetation test. Added five guides, 86 explicit log design rules, ecological/object policy, per-profile/biome/terminal generator, CSV/Markdown, gaps and tests. Pages handover generated with each catalogue build. No runtime-approved tree, no receiving-repo change; new CI pending.

@@ -24,3 +24,6 @@ Generated geometry is not committed. The catalogue holds semantic voxel roles; m
 
 ### Source biome evidence
 The catalogue workflow runs the pinned feature-graph audit before generating the website. The viewer includes observed source log/foliage provider combinations and filters by source biome, reports unpaired foliage, and distinguishes mixed-provider previews from verified replacements. To reproduce locally, run the auditor against the pinned source roots or installed jars and pass `--audit audit/feature-graph.json` to `build_library.py`. The published inventory and audit remain incomplete until a runtime registry dump is supplied.
+
+## Developer handover
+Start with [handover guide](docs/handoff/START_HERE.md), [runtime integration](docs/handoff/RUNTIME_INTEGRATION.md), [placement and ecology](docs/handoff/PLACEMENT_AND_ECOLOGY.md), [materials and export](docs/handoff/MATERIALS_AND_EXPORT.md), [test/release checklist](docs/handoff/TEST_AND_RELEASE.md). [Worldgen policy](handoff/worldgen_policy.json) and [all log rules](handoff/log_inventory_rules.json) are checked in. Every catalogue build generates per-profile, biome and terminal review ledgers at https://induwaralasindu.github.io/RTF-Tree-Generation-Enhanced/handoff/ . All candidates blocked until runtime approval. Receiving repository unchanged.
