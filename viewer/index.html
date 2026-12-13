@@ -16,7 +16,7 @@
   <label>Material profile<select id="profile"></select></label>
   <label>Geometry family<select id="shape"></select></label>
   <label>Size / growth stage<select id="tier"></select></label>
-  <label>Variant<select id="variant"></select></label>
+  <label>Variant<select id="variant"></select></label><label>Material &amp; vegetation style<select id="decorStyle"><option value="natural">Natural / biome-aware</option><option value="lush">Lush &amp; overgrown</option><option value="weathered">Weathered bark &amp; deadwood</option><option value="frost">Frosted woodland</option><option value="clean">Clean / base tree</option></select></label>
   <div class="buttons"><button id="prev">← Previous</button><button id="next">Next →</button></div>
   <button id="resetFilters">Clear filters</button>
   <details id="savedPanel"><summary>Saved trees <span id="savedCount">0</span></summary><div id="savedList"></div><p class="small">Stored on this device only.</p></details>
@@ -25,16 +25,16 @@
  <section class="stage">
   <div class="stage-head"><div><p class="eyebrow" id="treeNamespace">TREE EXPLORER</p><h2 id="treeName">Loading catalogue…</h2></div><div class="buttons compact"><button id="saveTree" disabled aria-pressed="false">☆ Save</button><button id="shareTree" disabled>Copy link</button></div></div>
   <div class="viewport"><canvas id="view" tabindex="0" aria-label="Rotatable tree voxel model"></canvas><div class="view-top"><span id="renderLabel">WEBGL · BLOCK VIEW</span><button id="fullscreen">Fullscreen</button></div><div class="view-bottom"><button id="resetCamera">Reset view</button><button id="capture" disabled>Save PNG</button></div></div>
-  <div class="controls"><label><input id="leaves" type="checkbox" checked> Foliage</label><label><input id="snow" type="checkbox"> Snow preview</label><label><input id="spin" type="checkbox"> Auto rotate</label><label class="zoom">Zoom <input id="zoom" type="range" min="0.55" max="5" step=".05" value="1"></label></div>
+  <div class="controls"><label><input id="leaves" type="checkbox" checked> Foliage</label><label><input id="vines" type="checkbox" checked> Vines &amp; accents</label><label><input id="snow" type="checkbox"> Snow preview</label><label><input id="spin" type="checkbox"> Auto rotate</label><label class="zoom">Zoom <input id="zoom" type="range" min="0.55" max="5" step=".05" value="1"></label></div>
   <p class="hint">Drag to orbit · scroll or pinch to zoom · arrow keys to rotate</p>
   <div class="info"><div><span class="eyebrow">STRUCTURE</span><p id="stats">—</p></div><div><span class="eyebrow">SOURCE EVIDENCE</span><p id="evidence">—</p></div></div>
   <div class="statusline" id="status" role="status">Loading catalogue…</div>
   <div class="buttons actions"><button id="exportTree" disabled>Export voxel JSON</button><button id="copyId" disabled>Copy tree ID</button></div>
   <p id="notice" role="status" class="notice"></p>
-  <details><summary>Tree materials and verification</summary><dl id="materialInfo"></dl><p>Preview geometry is not a verified world-generation replacement. Default textures are original approximations; imported artwork uses matching paths, not full Minecraft block model and biome tint emulation. Snow is a visual overlay.</p></details>
+  <details><summary>Tree materials and verification</summary><dl id="materialInfo"></dl><p id="accentInfo"></p><p>Preview geometry is not a verified world-generation replacement. Default textures are original approximations; imported artwork uses matching paths, not full Minecraft block model and biome tint emulation. Snow is a visual overlay.</p></details>
   <details><summary>Unpaired foliage and coverage gaps</summary><p id="unpaired"></p></details>
  </section>
 </main>
 <footer>RTF Tree Generation Enhanced · Development preview, not an installable mod. <a href="https://github.com/InduwaraLasindu/RTF-Tree-Generation-Enhanced/actions">Build history ↗</a></footer>
-<script src="selection.js" defer></script><script src="textures.js" defer></script><script src="renderer.js" defer></script><script src="viewer.js" defer></script>
+<script src="selection.js" defer></script><script src="decorations.js" defer></script><script src="textures.js" defer></script><script src="renderer.js" defer></script><script src="viewer.js" defer></script>
 </body></html>

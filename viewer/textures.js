@@ -23,14 +23,18 @@ const BlockTextures=(()=>{
   const streak=Array.from({length:size},()=>r()), leafGrid=Array.from({length:64},()=>r());
   for(let y=0;y<size;y++)for(let x=0;x<size;x++){
    const i=(y*size+x)*4;let rgb=b,t=0,a=255;
-   if(kind==="leaf"){
+   if(kind==="vine"){
+    rgb=[77,121,46];const stem=Math.abs(x-(15+Math.round(4*Math.sin(y*.35))))<2;const blade=(y%8<4&&Math.abs(x-16)<9&&r()>.30);a=stem||blade?255:0;t=(r()-.5)*40;
+   }else if(kind==="moss"){rgb=[87,120,43];t=(r()-.5)*45;}
+   else if(kind==="mushroom"){rgb=y<15?[147,104,63]:[183,162,124];a=(y<15&&Math.abs(x-16)<12-y*.15)||(y>=15&&Math.abs(x-16)<3)?255:0;t=(r()-.5)*24;}
+   else if(kind==="leaf"){
     const gx=x>>2,gy=y>>2,v=leafGrid[gy*8+gx],vein=(x%4===1||y%4===1)?6:-5;
     rgb=l;t=(v-.5)*49+(r()-.5)*25+vein;if(v<.18&&r()<.66)a=0;
    }else if(kind==="end"){
     rgb=b.map((v,k)=>v+(k===0?37:26));const d=Math.max(Math.abs(x-15.5),Math.abs(y-15.5));
     t=d>13?-38:Math.floor(d/2.4)%2===0?14:-12;t+=(r()-.5)*14;
    }else if(kind==="snow"){rgb=[231,240,245];t=(r()-.5)*13;}
-   else {const ridge=streak[(x+Math.floor(1.8*Math.sin(y*.23+x*.11))+32)%32];t=(ridge-.5)*70+(r()-.5)*15;
+   else {if(id.includes(":stripped_"))rgb=b.map(v=>Math.min(240,v+45));const ridge=streak[(x+Math.floor(1.8*Math.sin(y*.23+x*.11))+32)%32];t=(ridge-.5)*70+(r()-.5)*15;
     if(/birch|aspen/.test(id)&&((y%11<2&&x%13<7)||(y%17===4&&x%19<8)))t-=100;}
    for(let k=0;k<3;k++)im.data[i+k]=Math.max(0,Math.min(255,rgb[k]+t));im.data[i+3]=a;
   }
@@ -38,6 +42,8 @@ const BlockTextures=(()=>{
  }
  function paths(id,kind){
   const [ns,name]=names(id),root="assets/"+ns+"/textures/block/";
+  if(kind==="snow")return[root+"snow.png"];
+  if(kind==="moss")return[root+"moss_block.png",root+"moss_carpet.png"];
   if(kind==="end")return[root+name+"_top.png",root+name+"_end.png",root+name+".png"];
   return[root+name+".png",root+name+"_side.png"];
  }
@@ -54,7 +60,7 @@ const BlockTextures=(()=>{
      const h=image.height>=image.width?image.width:image.height;
      ctx.drawImage(image,0,0,image.width,h,0,0,size,size);image.close();
      // Vanilla tint-index foliage is grayscale. Apply a representative preview biome tint only.
-     if(kind==="leaf"&&id.startsWith("minecraft:")&&!/cherry|azalea|pale_oak/.test(id)){
+     if((kind==="leaf"||kind==="vine")&&id.startsWith("minecraft:")&&!/cherry|azalea|pale_oak/.test(id)){
       const im=ctx.getImageData(0,0,size,size),{l}=colors(id);let gray=0,opaque=0;
       for(let i=0;i<im.data.length;i+=4)if(im.data[i+3]){opaque++;if(Math.max(...im.data.slice(i,i+3))-Math.min(...im.data.slice(i,i+3))<12)gray++;}
       if(opaque&&gray/opaque>.85){for(let i=0;i<im.data.length;i+=4)for(let k=0;k<3;k++)im.data[i+k]=Math.round(im.data[i+k]*Math.min(1,l[k]/120));ctx.putImageData(im,0,0);}

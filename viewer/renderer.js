@@ -20,11 +20,11 @@ class VoxelRenderer {
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);this.count=0;this.center=[0,0,0];this.span=1;
  }
  async materials(profile, stillCurrent=()=>true){
-  const tiles=await Promise.all([BlockTextures.tile(profile.log,"side"),BlockTextures.tile(profile.log,"end"),BlockTextures.tile(profile.leaf,"leaf"),BlockTextures.tile("minecraft:snow","snow")]);
+  const tiles=await Promise.all([BlockTextures.tile(profile.log,"side"),BlockTextures.tile(profile.log,"end"),BlockTextures.tile(profile.leaf,"leaf"),BlockTextures.tile("minecraft:snow","snow"),BlockTextures.tile(profile.wood||profile.log,"side"),BlockTextures.tile(profile.stripped||profile.log,"side"),BlockTextures.tile(profile.stripped||profile.log,"end"),BlockTextures.tile(profile.alternate_leaves?.[0]||profile.leaf,"leaf"),BlockTextures.tile("minecraft:vine","vine"),BlockTextures.tile("minecraft:moss_carpet","moss"),BlockTextures.tile("minecraft:brown_mushroom","mushroom")]);
   if(!stillCurrent())return null;
-  const atlas=document.createElement("canvas");atlas.width=128;atlas.height=128;const c=atlas.getContext("2d");c.imageSmoothingEnabled=false;
+  const atlas=document.createElement("canvas");atlas.width=256;atlas.height=256;const c=atlas.getContext("2d");c.imageSmoothingEnabled=false;
   // 64x64 tiles padded by repeating edge pixels, to prevent mipmap atlas seams.
-  for(let i=0;i<4;i++){let x=(i%2)*64,y=Math.floor(i/2)*64,t=tiles[i].canvas;c.drawImage(t,x+16,y+16,32,32);
+  for(let i=0;i<tiles.length;i++){let x=(i%4)*64,y=Math.floor(i/4)*64,t=tiles[i].canvas;c.drawImage(t,x+16,y+16,32,32);
    c.drawImage(t,0,0,1,32,x,y+16,16,32);c.drawImage(t,31,0,1,32,x+48,y+16,16,32);
    c.drawImage(t,0,0,32,1,x+16,y,32,16);c.drawImage(t,0,31,32,1,x+16,y+48,32,16);
    for(const [sx,sy,dx,dy] of [[0,0,0,0],[31,0,48,0],[0,31,0,48],[31,31,48,48]])c.drawImage(t,sx,sy,1,1,x+dx,y+dy,16,16);
@@ -32,30 +32,31 @@ class VoxelRenderer {
   const gl=this.gl;gl.bindTexture(gl.TEXTURE_2D,this.texture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);gl.generateMipmap(gl.TEXTURE_2D);
   return tiles.map(t=>t.source);
  }
- mesh(model,showLeaves,snow){
+ mesh(model,showLeaves,snow,showAccents=true){
   const vox=new Map(),key=(x,y,z)=>x+","+y+","+z,v=model.voxels;
-  for(let i=0;i<v.length;i+=5){let [x,y,z,role]=v.slice(i,i+4);if(role===3&&!showLeaves)continue;vox.set(key(x,y,z),[x,y,z,role]);}
-  if(snow)for(const [x,y,z] of [...vox.values()])if(!vox.has(key(x,y+1,z)))vox.set(key(x,y+1,z),[x,y+1,z,4]);
+  const leaf=r=>r===3||r===7,solid=r=>r<=2||r===5||r===6;
+  for(let i=0;i<v.length;i+=5){let [x,y,z,role,data]=v.slice(i,i+5);if(leaf(role)&&!showLeaves||role>=8&&!showAccents)continue;vox.set(key(x,y,z),[x,y,z,role,data]);}
+  if(snow)for(const [x,y,z,r] of [...vox.values()])if((solid(r)||leaf(r))&&!vox.has(key(x,y+1,z)))vox.set(key(x,y+1,z),[x,y+1,z,4,1]);
   if(!vox.size){this.count=0;return;}
   const dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
   const corners=[[[1,0,0],[1,1,0],[1,1,1],[1,0,1]],[[0,0,1],[0,1,1],[0,1,0],[0,0,0]],[[0,1,0],[0,1,1],[1,1,1],[1,1,0]],[[0,0,1],[0,0,0],[1,0,0],[1,0,1]],[[1,0,1],[1,1,1],[0,1,1],[0,0,1]],[[0,0,0],[0,1,0],[1,1,0],[1,0,0]]];
   const out=[],lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
-  for(const [x,y,z,role] of vox.values()){
+  function quad(x,y,z,points,tile,light,rotate=false){
+   const u0=((tile%4)*64+16+.5)/256,v0=(Math.floor(tile/4)*64+16+.5)/256,du=31/256;
+   for(const j of [0,1,2,0,2,3]){const p=points[j];let u=j>=2?1:0,w=j===1||j===2?0:1;if(rotate){let old=u;u=w;w=1-old;}out.push(x+p[0],y+p[1],z+p[2],u0+u*du,v0+w*du,light);}
+  }
+  for(const [x,y,z,role,data] of vox.values()){
    [x,y,z].forEach((n,k)=>{lo[k]=Math.min(lo[k],n);hi[k]=Math.max(hi[k],n+1);});
+   if(role===8){const f=data,pts=corners[f].map(p=>p.map((v,k)=>v-dirs[f][k]*.012));quad(x,y,z,pts,8,.89);continue;}
+   if(role===10){quad(x,y,z,[[.12,0,.12],[.12,.8,.12],[.88,.8,.88],[.88,0,.88]],10,.92);quad(x,y,z,[[.88,0,.12],[.88,.8,.12],[.12,.8,.88],[.12,0,.88]],10,.83);continue;}
+   const thin=role===4||role===9||role===11,height=role===9?1/16:thin?Math.max(1,data||1)/8:1;
    for(let f=0;f<6;f++){
     const [dx,dy,dz]=dirs[f],neighbor=vox.get(key(x+dx,y+dy,z+dz));
-    // A cutout leaf does not occlude the underlying bark. Retain inner leaf faces
-    // so gaps show layered foliage rather than the background through the entire crown.
-    if(neighbor&&neighbor[3]!==3)continue;
-    const axis=Math.floor(f/2),tile=role===4?3:role===3?2:role===axis?1:0;
-    const u0=((tile%2)*64+16+.5)/128,v0=(Math.floor(tile/2)*64+16+.5)/128,du=31/128;
+    if(neighbor&&solid(neighbor[3])&&!(thin&&f!==3))continue;
+    const axis=Math.floor(f/2),logAxis=role<=2?role:data;
+    const tile=role===4||role===11?3:role===9?9:role===3?2:role===7?7:role===5?4:role===6?(axis===logAxis?6:5):axis===role?1:0;
     const light=[.81,.70,1,.52,.89,.74][f]*(.91+((Math.imul(x,73856093)^Math.imul(y,19349663)^Math.imul(z,83492791))>>>0)%12/100);
-    for(const j of [0,1,2,0,2,3]){
-     const p=corners[f][j];let u=j>=2?1:0,w=j===1||j===2?0:1;
-     // Bark grain follows log axis. End grain stays square.
-     if(tile===0&&role!==1){if(axis===1||role===2){let old=u;u=w;w=1-old;}}
-     out.push(x+p[0],y+p[1],z+p[2],u0+u*du,v0+w*du,light);
-    }
+    quad(x,y,z,corners[f].map(([a,b,c])=>[a,b*height,c]),tile,light,[0,4,5].includes(tile)&&logAxis!==1&&(axis===1||logAxis===2));
    }
   }
   this.center=lo.map((n,k)=>(n+hi[k])/2);this.span=Math.max(...hi.map((n,k)=>n-lo[k]),1);

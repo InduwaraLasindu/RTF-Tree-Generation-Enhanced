@@ -6,6 +6,7 @@ from pathlib import Path
 from advanced import SHAPES, LOG, LEAF, build_shape
 from generate import FAMILIES, MOD_HINTS, state, encode
 from catalog.derive_profiles import derive
+from decorations import STYLES, decorate, enrich_profiles
 
 ROOT=Path(__file__).resolve().parent
 # Explicit candidate pairs: source assets exist, but feature-provider/biome audit is required before replacement.
@@ -61,11 +62,12 @@ def build(out, selected=None, audit=None):
                 name=v['log'].split(':')[-1].removesuffix('_log').removesuffix('_wood')
                 entry={'id':v['owner']+'/'+v['log']+'/'+v['leaf'],'namespace':v['owner'],'log':v['log'],'leaf':v['leaf'],'shape':shape_for(name),'wood':None};p.append(entry);indexed[key]=entry
             entry.update({'status':'Source provider observed; mixture preview only' if v['provider_mixture'] else 'Source provider observed; runtime approval pending','features':v['features'],'biomes':v['biomes'],'provider_mixture':v['provider_mixture']})
+    enrich_profiles(p,inv)
     known_leaves={m['namespace']+':'+x for m in inv['mods'] for x in m['leaves']}
     missing_leaves=sorted(known_leaves-{v['leaf'] for v in p if v['leaf']})
     shapes=selected or list(SHAPES)
-    manifest={"schema":2,"geometry_version":"2.0-preview","variants_per_shape":200,"profiles":p,"unresolved_logs":u,"unpaired_leaves":missing_leaves,"manual_feature_review":manual,"shapes":{}}
-    for f in ("index.html","viewer.js","style.css","selection.js","textures.js","renderer.js"):
+    manifest={"schema":3,"geometry_version":"2.1-decorations","decoration_styles":list(STYLES),"variants_per_shape":200,"profiles":p,"unresolved_logs":u,"unpaired_leaves":missing_leaves,"manual_feature_review":manual,"shapes":{}}
+    for f in ("index.html","viewer.js","style.css","selection.js","textures.js","renderer.js","decorations.js"):
         shutil.copyfile(ROOT/"viewer"/f,out/f)
     for shape in shapes:
         rows=[]
@@ -79,7 +81,8 @@ def build(out, selected=None, audit=None):
                 elif name==LEAF:role=3;distance=int(prop["distance"])
                 else:raise ValueError(name)
                 voxels.extend([x,y,z,role,distance])
-            dump(out/path,{"voxels":voxels,"dimensions":dims,"count":len(b),"tier":tier})
+            patches={style:decorate(b,shape,i,tier,style) for style in STYLES}
+            dump(out/path,{"voxels":voxels,"dimensions":dims,"count":len(b),"tier":tier,"decorations":patches})
             rows.append({"index":i,"tier":tier,"path":path,"dimensions":dims,"blocks":len(b),"signature":sig})
         manifest["shapes"][shape]=rows
         print(f"{shape}: {len(rows)} validated variants",flush=True)

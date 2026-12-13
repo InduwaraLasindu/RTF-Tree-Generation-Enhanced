@@ -22,6 +22,7 @@ const {chromium}=require("playwright");const assert=require("node:assert/strict"
  assert.equal(await page.locator("#profile").inputValue(),selected);assert.equal(await page.locator("#savedCount").textContent(),"1");
  await page.locator("#search").fill("no such tree 123456");await page.waitForFunction(()=>document.getElementById("treeName").textContent==="No matching trees");
  await page.locator("#random").click();await page.waitForFunction(()=>!document.getElementById("saveTree").disabled);
+ await page.locator("#decorStyle").selectOption("lush");await page.waitForFunction(()=>document.getElementById("accentInfo").textContent.startsWith("lush:"));await page.locator("#vines").uncheck();await page.locator("#vines").check();assert.ok(page.url().includes("style=lush"));
  const downloadPromise=page.waitForEvent("download");await page.locator("#exportTree").click();const dl=await downloadPromise;assert.ok(dl.suggestedFilename().endsWith(".json"));
  const pngPromise=page.waitForEvent("download");await page.locator("#capture").click();assert.ok((await pngPromise).suggestedFilename().endsWith(".png"));
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(250);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
