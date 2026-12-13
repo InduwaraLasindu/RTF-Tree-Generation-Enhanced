@@ -27,3 +27,6 @@
 ## Pages activation and browser CI repair
 - Repository owner enabled GitHub Pages with GitHub Actions; API confirms has_pages=true.
 - Main run 49120603728 passed source audit, Python tests, JS random-selection tests/syntax checks and full geometry build. Browser installation failed before any browser tests because ubuntu-latest resolved to Ubuntu 26.04, unsupported by pinned Playwright 1.56.1. Deployment was skipped. Pinned catalogue job to ubuntu-24.04, keeping the browser gate enabled. New main build required; do not claim deployment until successful.
+
+## Tree Explorer interface
+- Main run 49121868820 succeeded, including WebGL smoke test and first GitHub Pages deployment. New responsive explorer layout, live catalogue counts, material search, device-local saved trees, shareable URL selections, transparent PNG snapshots and semantic voxel JSON downloads, source metadata, reset camera, auto orbit and touch pinch zoom. No runtime geometry or material accuracy changes. Search currently filters the selected mod/biome; Random Tree resets those filters. Export JSON is semantic preview data, not a Minecraft NBT schematic. Added browser regression checks for saved selections, hash restoration, search empty-state, exports and narrow mobile layout. New build pending verification.

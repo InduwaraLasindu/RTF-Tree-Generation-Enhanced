@@ -14,5 +14,16 @@ const {chromium}=require("playwright");const assert=require("node:assert/strict"
  // Check actual nontransparent pixels using a screenshot, not just DOM readiness.
  const screenshot=await page.locator("#view").screenshot();assert.ok(screenshot.length>5000);
  await page.locator("#leaves").uncheck();await page.locator("#snow").check();await page.waitForTimeout(200);
- assert.deepEqual(errors,[]);console.log("Browser WebGL2, random navigation and mesh controls passed");
+ await page.waitForFunction(()=>!document.getElementById("saveTree").disabled);
+ const selected=await page.locator("#profile").inputValue();
+ await page.locator("#saveTree").click();assert.equal(await page.locator("#savedCount").textContent(),"1");
+ const url=page.url();assert.ok(url.includes("#profile="));
+ await page.reload();await page.waitForFunction(()=>!document.getElementById("saveTree").disabled);
+ assert.equal(await page.locator("#profile").inputValue(),selected);assert.equal(await page.locator("#savedCount").textContent(),"1");
+ await page.locator("#search").fill("no such tree 123456");await page.waitForFunction(()=>document.getElementById("treeName").textContent==="No matching trees");
+ await page.locator("#random").click();await page.waitForFunction(()=>!document.getElementById("saveTree").disabled);
+ const downloadPromise=page.waitForEvent("download");await page.locator("#exportTree").click();const dl=await downloadPromise;assert.ok(dl.suggestedFilename().endsWith(".json"));
+ const pngPromise=page.waitForEvent("download");await page.locator("#capture").click();assert.ok((await pngPromise).suggestedFilename().endsWith(".png"));
+ await page.setViewportSize({width:390,height:844});await page.waitForTimeout(250);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+ assert.deepEqual(errors,[]);console.log("Browser WebGL2, global random, saved trees, URL restore, empty search, exports and mobile layout passed");
  }finally{if(browser)await browser.close();server.kill();}})().catch(e=>{console.error(e);process.exitCode=1;});
