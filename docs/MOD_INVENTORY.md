@@ -23,7 +23,7 @@ Vanilla baseline, not a registry dump.
 
 ## Biomes O' Plenty
 
-Source: https://github.com/Glitchfiend/BiomesOPlenty/tree/1.21.1 · tree `32ec5f0a17c2101802fc0458f3c6ea85052f70fb`.
+Source: https://github.com/Glitchfiend/BiomesOPlenty/tree/1.21.1 · commit `32ec5f0a17c2101802fc0458f3c6ea85052f70fb`, tree `49962c0de89f1d70efc6c061f620a73a06623465`.
 
 - Logs: dead_log, empyreal_log, fir_log, hellbark_log, jacaranda_log, magic_log, mahogany_log, maple_log, palm_log, pine_log, redwood_log, umbran_log, willow_log
 - Wood: dead_wood, empyreal_wood, fir_wood, hellbark_wood, jacaranda_wood, magic_wood, mahogany_wood, maple_wood, palm_wood, pine_wood, redwood_wood, umbran_wood, willow_wood
@@ -33,7 +33,7 @@ Source: https://github.com/Glitchfiend/BiomesOPlenty/tree/1.21.1 · tree `32ec5f
 
 ## Oh The Biomes We've Gone
 
-Source: https://github.com/Potion-Studios/Oh-The-Biomes-Weve-Gone/tree/1.21.1 · tree `c630f285878efbeab4a3f046911711514c95f8be`.
+Source: https://github.com/Potion-Studios/Oh-The-Biomes-Weve-Gone/tree/1.21.1 · commit `c630f285878efbeab4a3f046911711514c95f8be`, tree `f605f6461d7ce45117c605f678204ef562f5017e`.
 
 - Logs: aspen_log, baobab_log, blue_enchanted_log, cika_log, cypress_log, ebony_log, fir_log, green_enchanted_log, holly_log, ironwood_log, jacaranda_log, mahogany_log, maple_log, palm_log, palo_verde_log, pine_log, rainbow_eucalyptus_log, redwood_log, sakura_log, skyris_log, spirit_log, white_mangrove_log, willow_log, witch_hazel_log, zelkova_log
 - Wood: aspen_wood, baobab_wood, blue_enchanted_wood, cika_wood, cypress_wood, ebony_wood, fir_wood, florus_wood, green_enchanted_wood, holly_wood, imbued_blue_enchanted_wood, imbued_green_enchanted_wood, ironwood_wood, jacaranda_wood, mahogany_wood, maple_wood, palm_wood, palo_verde_wood, pine_wood, rainbow_eucalyptus_wood, redwood_wood, sakura_wood, skyris_wood, spirit_wood, white_mangrove_wood, willow_wood, witch_hazel_wood, zelkova_wood
@@ -43,7 +43,7 @@ Source: https://github.com/Potion-Studios/Oh-The-Biomes-Weve-Gone/tree/1.21.1 ·
 
 ## Regions Unexplored
 
-Source: https://github.com/UHQ-GAMES-MODS/REGIONS_UNEXPLORED_FORGE/tree/1.21 · tree `0e37a0301b24b5847babb32ccb222bd5365a5498`.
+Source: https://github.com/UHQ-GAMES-MODS/REGIONS_UNEXPLORED_FORGE/tree/1.21 · commit `0e37a0301b24b5847babb32ccb222bd5365a5498`, tree `9a0db645ac79ee6bd5de6cd015574e47ff7f652f`.
 
 - Logs: alpha_log, ashen_log, bamboo_log, baobab_log, blackwood_log, brimwood_log, cobalt_log, cypress_log, dead_log, eucalyptus_log, joshua_log, kapok_log, larch_log, magnolia_log, maple_log, mauve_log, palm_log, pine_log, redwood_log, silver_birch_log, small_oak_log, socotra_log, willow_log
 - Wood: ashen_wood, baobab_wood, blackwood_wood, brimwood_wood, cobalt_wood, cypress_wood, dead_wood, eucalyptus_wood, joshua_wood, kapok_wood, larch_wood, magnolia_wood, maple_wood, mauve_wood, palm_wood, pine_wood, redwood_wood, silver_birch_wood, socotra_wood, willow_wood
@@ -53,7 +53,7 @@ Source: https://github.com/UHQ-GAMES-MODS/REGIONS_UNEXPLORED_FORGE/tree/1.21 · 
 
 ## Nature's Spirit
 
-Source: https://github.com/Team-Hibiscus/NaturesSpirit/tree/1.21.1 · tree `1af4e89bd7b8be0138e47cf3efde521ea491528f`.
+Source: https://github.com/Team-Hibiscus/NaturesSpirit/tree/1.21.1 · commit `1af4e89bd7b8be0138e47cf3efde521ea491528f`, tree `a125fb7ca5c26e99cf56aeb0f464a5da57c6dfdf`.
 
 - Logs: aspen_log, cedar_log, coconut_log, cypress_log, fir_log, ghaf_log, joshua_log, larch_log, mahogany_log, maple_log, olive_log, palo_verde_log, redwood_log, saxaul_log, sugi_log, willow_log, wisteria_log
 - Wood: aspen_wood, cedar_wood, coconut_wood, cypress_wood, fir_wood, ghaf_wood, larch_wood, mahogany_wood, maple_wood, olive_wood, palo_verde_wood, redwood_wood, saxaul_wood, sugi_wood, willow_wood, wisteria_wood
@@ -90,3 +90,7 @@ Source: https://github.com/Team-Hibiscus/NaturesSpirit/tree/1.21.1 · tree `1af4
 ## Required next audit
 
 Resolve each configured feature to actual trunk, alternate foliage, roots, fruit, decorators and biome usage. Include vanilla-log modded trees, variants without matching log names, tag/selector references and code-registered features missing JSON. Do not enable a replacement without validated mapping. All-bark and stripped forms are palette roles; offer separate material profiles when a natural species uses them, not fictitious trees for crafting-only blocks. Special fungal/bamboo structures require distinct generators.
+
+## Automated feature-graph audit
+
+Run `python -m catalog.audit_features <source-root-or-jar> ... --out audit/feature-graph.json`. The audit workflow checks out the four pinned source commits, records actual configured/placed feature graphs, candidate log/leaf properties, biome associations, unresolved tags and references, and resource conflicts. The output is review evidence, not a whitelist. Runtime registry dumps and code-defined features remain required.

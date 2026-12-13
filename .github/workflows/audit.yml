@@ -1,0 +1,45 @@
+name: Audit priority biome mod feature graphs
+on:
+  push:
+    branches: [main, "development/**"]
+    paths: ['catalog/**', 'tests/test_audit.py', '.github/workflows/audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          repository: Glitchfiend/BiomesOPlenty
+          ref: 32ec5f0a17c2101802fc0458f3c6ea85052f70fb
+          path: upstream/bop
+      - uses: actions/checkout@v4
+        with:
+          repository: Potion-Studios/Oh-The-Biomes-Weve-Gone
+          ref: c630f285878efbeab4a3f046911711514c95f8be
+          path: upstream/bwg
+      - uses: actions/checkout@v4
+        with:
+          repository: UHQ-GAMES-MODS/REGIONS_UNEXPLORED_FORGE
+          ref: 0e37a0301b24b5847babb32ccb222bd5365a5498
+          path: upstream/ru
+      - uses: actions/checkout@v4
+        with:
+          repository: Team-Hibiscus/NaturesSpirit
+          ref: 1af4e89bd7b8be0138e47cf3efde521ea491528f
+          path: upstream/ns
+      - run: python -m unittest discover -s tests -p test_audit.py -v
+      - run: python -m catalog.audit_features upstream/bop upstream/bwg upstream/ru upstream/ns --out audit/feature-graph.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-feature-graph
+          path: audit
+          if-no-files-found: warn

@@ -63,7 +63,7 @@
       "namespace": "biomesoplenty",
       "source": "Glitchfiend/BiomesOPlenty",
       "ref": "1.21.1",
-      "tree_sha": "32ec5f0a17c2101802fc0458f3c6ea85052f70fb",
+      "tree_sha": "49962c0de89f1d70efc6c061f620a73a06623465",
       "status": "source asset inventory; runtime registry and species/biome associations pending",
       "logs": [
         "dead_log",
@@ -822,14 +822,15 @@
         "yellow_maple_leaf_piles",
         "yellow_maple_leaf_piles_extra",
         "yellow_maple_tree"
-      ]
+      ],
+      "commit_sha": "32ec5f0a17c2101802fc0458f3c6ea85052f70fb"
     },
     {
       "name": "Oh The Biomes We've Gone",
       "namespace": "biomeswevegone",
       "source": "Potion-Studios/Oh-The-Biomes-Weve-Gone",
       "ref": "1.21.1",
-      "tree_sha": "c630f285878efbeab4a3f046911711514c95f8be",
+      "tree_sha": "f605f6461d7ce45117c605f678204ef562f5017e",
       "status": "source asset inventory; runtime registry and species/biome associations pending",
       "logs": [
         "aspen_log",
@@ -1739,14 +1740,15 @@
         "yellow_sakura_trees",
         "yucca_tree",
         "zelkova_trees"
-      ]
+      ],
+      "commit_sha": "c630f285878efbeab4a3f046911711514c95f8be"
     },
     {
       "name": "Regions Unexplored",
       "namespace": "regions_unexplored",
       "source": "UHQ-GAMES-MODS/REGIONS_UNEXPLORED_FORGE",
       "ref": "1.21",
-      "tree_sha": "0e37a0301b24b5847babb32ccb222bd5365a5498",
+      "tree_sha": "9a0db645ac79ee6bd5de6cd015574e47ff7f652f",
       "status": "source asset inventory; runtime registry and species/biome associations pending",
       "logs": [
         "alpha_log",
@@ -2615,14 +2617,15 @@
         "willow_tree_vines",
         "wilting_trillium",
         "windswept_grass"
-      ]
+      ],
+      "commit_sha": "0e37a0301b24b5847babb32ccb222bd5365a5498"
     },
     {
       "name": "Nature's Spirit",
       "namespace": "natures_spirit",
       "source": "Team-Hibiscus/NaturesSpirit",
       "ref": "1.21.1",
-      "tree_sha": "1af4e89bd7b8be0138e47cf3efde521ea491528f",
+      "tree_sha": "a125fb7ca5c26e99cf56aeb0f464a5da57c6dfdf",
       "status": "source asset inventory; runtime registry and species/biome associations pending",
       "logs": [
         "aspen_log",
@@ -3215,7 +3218,8 @@
         "yellow_aspen_checked",
         "yellow_aspen_placed",
         "yellow_maple_checked"
-      ]
+      ],
+      "commit_sha": "1af4e89bd7b8be0138e47cf3efde521ea491528f"
     }
   ],
   "queue": [
